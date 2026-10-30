@@ -14,7 +14,7 @@ export default defineConfig({
 
     // activeTab 而不是 tabs：只需要读取用户点击时那一个标签页的标题和 URL，
     // 不必获得「读取全部浏览历史」的权限。
-    permissions: ['storage', 'alarms', 'activeTab'],
+    permissions: ['storage', 'alarms', 'activeTab', 'sidePanel'],
 
     host_permissions: ['http://127.0.0.1:8080/*', 'http://localhost:8080/*'],
   },

@@ -107,6 +107,28 @@ export default function App() {
     }
   };
 
+  const onOpenPanel = async () => {
+    const sidePanel = (
+      browser as unknown as {
+        sidePanel?: { open(options: { windowId?: number }): Promise<void> };
+      }
+    ).sidePanel;
+
+    if (!sidePanel) {
+      setFeedback({ tone: 'warn', text: '当前浏览器不支持侧边栏，需要 Chrome 114 以上' });
+      return;
+    }
+
+    try {
+      // sidePanel.open 必须在用户手势中调用；按钮点击本身满足这个条件
+      const [active] = await browser.tabs.query({ active: true, currentWindow: true });
+      await sidePanel.open({ windowId: active?.windowId });
+      window.close();
+    } catch {
+      setFeedback({ tone: 'warn', text: '打不开侧边栏，试试工具栏里的侧边栏菜单' });
+    }
+  };
+
   const blocked = !tab || !/^https?:\/\//i.test(tab.url);
   const version = browser.runtime.getManifest().version;
 
@@ -178,6 +200,9 @@ export default function App() {
             立即重试
           </button>
         )}
+        <button className="link" onClick={onOpenPanel} disabled={busy}>
+          研究面板 →
+        </button>
         <span className="version">v{version}</span>
       </footer>
     </div>

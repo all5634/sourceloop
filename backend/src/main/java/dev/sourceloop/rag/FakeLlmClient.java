@@ -7,6 +7,7 @@ import java.util.Map;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
 /**
@@ -18,8 +19,12 @@ import org.springframework.stereotype.Component;
  *
  * 注意：它摘的引文一定是原文子串，所以核验一定通过。要测「核验失败」的路径，
  * 在测试里换一个会篡改引文的桩，别在这里加开关。
+ *
+ * 开关：sourceloop.llm.provider 缺省为 fake；接入真实模型时新增一个
+ * LlmClient 实现并把它标成 openai-compatible，这个 bean 就不会再创建。
  */
 @Component
+@ConditionalOnProperty(name = "sourceloop.llm.provider", havingValue = "fake", matchIfMissing = true)
 public class FakeLlmClient implements LlmClient {
 
     public static final String MODEL_NAME = "fake-deterministic-v1";

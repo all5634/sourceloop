@@ -214,3 +214,4 @@ CORS：扩展从 `chrome-extension://<id>` 发起请求，后端必须放行该 
 - **加向量检索**：新增 `retrieval/vector`，新增 `chunk_embeddings` 表，`Retriever` 注册一个实现。不动 `rag`。
 - **拆服务**：仅当某个模块需要独立部署时才拆，届时 `Retriever` 已经是天然的服务边界。
 - **换模型**：`answers.model` 已记录，切换模型不影响历史数据可比性。
+- **接真实模型**：新增 `OpenAiCompatibleClient implements LlmClient`，用 `sourceloop.llm.provider=openai-compatible` 打开（`FakeLlmClient` 声明的是 `havingValue="fake"`，缺省生效）。配置 `base-url` / `api-key` / `model`，请求走 `/chat/completions`，把 system 与 user 两段拼成 messages，响应取 `choices[0].message.content` 交给 `AnswerParser`。`ChatService` 一行都不用改 —— 它只依赖接口，不依赖具体模型。
