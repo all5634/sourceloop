@@ -1,69 +1,407 @@
+/*
+ * 视觉方向：纸质档案卡 / 目录页。
+ * 一个研究工具的界面应当像一张索引卡，而不是聊天窗口 —— 因此用暖纸底、
+ * 墨色文字、单一朱红强调色，标题用衬线字体，时间和计数用等宽字体对齐。
+ * 不加载网络字体：扩展弹出层必须离线可用，且 CSP 不容许外部资源。
+ */
+
 :root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
   color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
 
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  -webkit-text-size-adjust: 100%;
+  --paper: #f7f3ea;
+  --paper-lift: #fffdf7;
+  --ink: #1d1a14;
+  --ink-soft: #6d6455;
+  --ink-faint: #9a9082;
+  --rule: #e2dac9;
+  --accent: #a4462b;
+  --accent-soft: rgba(164, 70, 43, 0.1);
+
+  --ok: #2f6b4f;
+  --ok-soft: rgba(47, 107, 79, 0.13);
+  --warn: #8a6419;
+  --warn-soft: rgba(138, 100, 25, 0.14);
+  --danger: #a32b2b;
+  --danger-soft: rgba(163, 43, 43, 0.12);
+
+  --display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --body: "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --mono: "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #17140f;
+    --paper-lift: #201c15;
+    --ink: #ece4d5;
+    --ink-soft: #a89d8a;
+    --ink-faint: #7b7263;
+    --rule: #322c22;
+    --accent: #d98156;
+    --accent-soft: rgba(217, 129, 86, 0.12);
+
+    --ok: #6fb894;
+    --ok-soft: rgba(111, 184, 148, 0.14);
+    --warn: #cba15a;
+    --warn-soft: rgba(203, 161, 90, 0.14);
+    --danger: #d97a72;
+    --danger-soft: rgba(217, 122, 114, 0.14);
+  }
 }
-a:hover {
-  color: #535bf2;
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  margin: 0;
+  width: 368px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 13px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* 极淡的暖色光晕，避免纯色背景的塑料感 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(120% 70% at 12% -12%, var(--accent-soft), transparent 58%);
+}
+
+.app {
+  position: relative;
   display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
+  flex-direction: column;
+  gap: 16px;
+  max-height: 580px;
+  padding: 16px 18px 12px;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+/* ---------- 页眉 ---------- */
+
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--rule);
 }
 
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
+.wordmark {
+  font-family: var(--display);
+  font-size: 15px;
+  letter-spacing: 0.015em;
+}
+
+.wordmark::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 7px;
+  vertical-align: 2px;
+  background: var(--accent);
+}
+
+.queue-chip {
+  padding: 2px 6px;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  color: var(--ink-soft);
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.04em;
+}
+
+.queue-chip.is-idle {
+  color: var(--ink-faint);
+}
+
+/* ---------- 当前页面 ---------- */
+
+.eyebrow {
+  margin: 0 0 5px;
+  color: var(--ink-faint);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.page-title {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.page-url {
+  margin: 5px 0 13px;
+  overflow: hidden;
+  color: var(--ink-soft);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.primary {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  background: var(--ink);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2);
+  color: var(--paper);
+  font-family: var(--body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+  transition:
+    background 140ms ease,
+    border-color 140ms ease,
+    transform 90ms ease,
+    box-shadow 90ms ease;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
+.primary:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.primary:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.primary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.primary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.feedback {
+  margin: 10px 0 0;
+  padding-left: 9px;
+  border-left: 2px solid var(--ink-faint);
+  color: var(--ink-soft);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.feedback--ok {
+  border-color: var(--ok);
+  color: var(--ok);
+}
+
+.feedback--warn {
+  border-color: var(--warn);
+  color: var(--warn);
+}
+
+.feedback--error {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+/* ---------- 最近 ---------- */
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink-faint);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.section-count {
+  font-family: var(--mono);
+  letter-spacing: 0.04em;
+}
+
+.list {
+  max-height: 214px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule) transparent;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: start;
+  padding: 9px 0;
+  border-bottom: 1px dotted var(--rule);
+  animation: rise 200ms ease both;
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+.row-main {
+  min-width: 0;
+}
+
+.row-title {
+  display: block;
+  overflow: hidden;
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.row-meta {
+  display: block;
+  margin-top: 2px;
+  overflow: hidden;
+  color: var(--ink-faint);
+  font-family: var(--mono);
+  font-size: 9.5px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.stamp {
+  padding: 2px 5px;
+  border-radius: 2px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.stamp--saved {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.stamp--pending {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.stamp--duplicate {
+  background: var(--accent-soft);
+  color: var(--ink-soft);
+}
+
+.stamp--failed {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.empty {
+  margin: 0;
+  padding: 16px 0 10px;
+  color: var(--ink-faint);
+  font-size: 11.5px;
+  line-height: 1.7;
+}
+
+/* ---------- 页脚 ---------- */
+
+.footer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 9px;
+  border-top: 1px solid var(--rule);
+  color: var(--ink-faint);
+  font-size: 10px;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink-faint);
+}
+
+.dot--on {
+  background: var(--ok);
+  box-shadow: 0 0 0 3px var(--ok-soft);
+}
+
+.dot--off {
+  background: var(--danger);
+}
+
+.spacer {
+  flex: 1;
+}
+
+.link {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--accent);
+  font-family: var(--body);
+  font-size: 10px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.link:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.version {
+  font-family: var(--mono);
+  font-size: 9.5px;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
   }
-  a:hover {
-    color: #747bff;
+  to {
+    opacity: 1;
+    transform: none;
   }
-  button {
-    background-color: #f9f9f9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row {
+    animation: none;
+  }
+
+  .primary {
+    transition: none;
   }
 }

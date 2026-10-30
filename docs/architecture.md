@@ -167,6 +167,30 @@ public record Hit(long chunkId, double score, String scoreKind) {}
 
 错误约定：统一 `{ "code", "message", "details" }`；`409` 表示内容重复（`content_hash` 已存在），前端应提示「已收藏过」而不是报错。
 
+`POST /api/documents` 的请求体（M1 已按此实现，客户端见 `extension/services/api.ts`）：
+
+```json
+{
+  "title": "分布式系统笔记",
+  "url": "https://example.com/posts/cap?utm_source=rss",
+  "canonicalUrl": "https://example.com/posts/cap",
+  "content": "清洗后的纯文本正文…",
+  "contentHash": "sha256…",
+  "sourceType": "web",
+  "lang": "zh-CN",
+  "fetchedAt": "2026-10-30T05:00:00.000Z"
+}
+```
+
+| 响应 | 含义 | 扩展侧处理 |
+| --- | --- | --- |
+| `201 {"id": 1}` | 新建成功 | 出队，标记「已保存」 |
+| `409 {"code":"DUPLICATE_DOCUMENT","existingId":1}` | 内容已存在 | 出队，标记「已存在」（不是错误） |
+| `400 {"code":"VALIDATION_ERROR"}` | 字段缺失 | 重试 3 次后出队，标记「失败」 |
+| 网络不可达 / 超时 | 后端未启动 | 保留在队列，按退避重试 |
+
+CORS：扩展从 `chrome-extension://<id>` 发起请求，后端必须放行该 origin。开发期 `scripts/mock-backend.mjs` 用 `*`；接入 Spring Boot 时改为白名单，并给 manifest 固定 `key`，避免扩展 ID 随安装路径变化。
+
 ## 8. 演进边界
 
 - **加向量检索**：新增 `retrieval/vector`，新增 `chunk_embeddings` 表，`Retriever` 注册一个实现。不动 `rag`。
