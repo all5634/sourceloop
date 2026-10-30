@@ -1,8 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { fetchHealth } from '@/services/health';
 import { streamChat } from '@/services/chat';
+import { getConversation, listConversations, type ConversationSummary } from '@/services/history';
+import { readLastConversationId, rememberConversationId } from '@/services/session';
 import { displayUrl } from '@/services/url';
 import type { ChatClaim, ChatCitation } from '@/types/chat';
+import type { SaveResponse } from '@/types';
 
 type MessageStatus = 'streaming' | 'done' | 'refused' | 'error';
 
@@ -15,16 +18,32 @@ interface Message {
   error?: string;
 }
 
+interface Toast {
+  tone: 'ok' | 'warn';
+  text: string;
+}
+
 export default function App() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [busy, setBusy] = useState(false);
+  const [capturing, setCapturing] = useState(false);
   const [online, setOnline] = useState<boolean | null>(null);
   const [documents, setDocuments] = useState(0);
   const [conversationId, setConversationId] = useState<number | null>(null);
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const [history, setHistory] = useState<ConversationSummary[]>([]);
+  const [toast, setToast] = useState<Toast | null>(null);
 
   const threadRef = useRef<HTMLDivElement>(null);
   const abortRef = useRef<AbortController | null>(null);
+  const toastTimer = useRef<number | null>(null);
+
+  const showToast = useCallback((text: string, tone: 'ok' | 'warn' = 'ok') => {
+    setToast({ text, tone });
+    if (toastTimer.current) window.clearTimeout(toastTimer.current);
+    toastTimer.current = window.setTimeout(() => setToast(null), 2600);
+  }, []);
 
   useEffect(() => {
     let alive = true;
@@ -37,6 +56,20 @@ export default function App() {
         setDocuments(health.documents);
       } catch {
         if (alive) setOnline(false);
+        return;
+      }
+
+      // 关掉侧边栏再打开时，接着上次的会话聊
+      const lastId = await readLastConversationId();
+      if (!alive || lastId == null) return;
+
+      try {
+        const detail = await getConversation(lastId);
+        if (!alive || detail.messages.length === 0) return;
+        setMessages(detail.messages.map(toMessage));
+        setConversationId(detail.id);
+      } catch {
+        // 会话被删或后端换了库，静默忽略
       }
     })();
 
@@ -74,7 +107,10 @@ export default function App() {
       await streamChat(
         question,
         {
-          onMeta: (meta) => setConversationId(meta.conversationId),
+          onMeta: (meta) => {
+            setConversationId(meta.conversationId);
+            void rememberConversationId(meta.conversationId);
+          },
           onToken: (text) => patch(assistantId, (message) => ({ ...message, text: message.text + text })),
           onCitations: (claims) => patch(assistantId, (message) => ({ ...message, claims })),
           onDone: (done) =>
@@ -99,8 +135,51 @@ export default function App() {
     }
   };
 
-  const stop = () => {
-    abortRef.current?.abort();
+  const captureCurrentPage = async () => {
+    setCapturing(true);
+    try {
+      const response = (await browser.runtime.sendMessage({ type: 'capture:save' })) as
+        | SaveResponse
+        | undefined;
+
+      if (!response) {
+        showToast('后台没有响应，重启扩展试试', 'warn');
+        return;
+      }
+
+      const ok = response.outcome === 'saved' || response.outcome === 'duplicate';
+      showToast(response.message, ok ? 'ok' : 'warn');
+      if (response.outcome === 'saved') setDocuments((count) => count + 1);
+    } catch (error) {
+      showToast(error instanceof Error ? error.message : '保存失败', 'warn');
+    } finally {
+      setCapturing(false);
+    }
+  };
+
+  const openHistory = async () => {
+    setHistoryOpen(true);
+    try {
+      setHistory(await listConversations());
+    } catch {
+      showToast('读取历史对话失败', 'warn');
+    }
+  };
+
+  const openConversation = async (id: number) => {
+    setHistoryOpen(false);
+    setBusy(true);
+    try {
+      const detail = await getConversation(id);
+      setMessages(detail.messages.map(toMessage));
+      setConversationId(detail.id);
+      await rememberConversationId(detail.id);
+      setOnline(true);
+    } catch {
+      showToast('会话读取失败', 'warn');
+    } finally {
+      setBusy(false);
+    }
   };
 
   const reset = () => {
@@ -108,6 +187,11 @@ export default function App() {
     setMessages([]);
     setConversationId(null);
     setInput('');
+    void rememberConversationId(null);
+  };
+
+  const stop = () => {
+    abortRef.current?.abort();
   };
 
   const onKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
@@ -122,15 +206,23 @@ export default function App() {
     <div className="app">
       <header className="masthead">
         <span className="wordmark">SourceLoop</span>
-        <span className={`dot${online ? ' dot--on' : online === false ? ' dot--off' : ''}`} aria-hidden="true" />
-        <span className="connection">
-          {online === null ? '检测中…' : online ? '已连接' : '未连接'}
-        </span>
+        <span className={`dot${online ? ' dot--on' : online === false ? ' dot--off' : ''}`} title={online ? '后端已连接' : '后端未连接'} />
         <span className="spacer" />
         <button className="ghost" onClick={reset} disabled={busy}>
           新对话
         </button>
       </header>
+
+      <div className="toolbar">
+        <button className="tool" onClick={captureCurrentPage} disabled={capturing}>
+          {capturing ? '保存中…' : '＋ 添加当前页'}
+        </button>
+        <button className="tool" onClick={openHistory} disabled={busy}>
+          历史
+        </button>
+      </div>
+
+      {toast && <div className={`toast toast--${toast.tone}`}>{toast.text}</div>}
 
       <main className="thread" ref={threadRef}>
         {messages.length === 0 ? (
@@ -167,6 +259,39 @@ export default function App() {
           </button>
         )}
       </form>
+
+      {historyOpen && (
+        <div className="drawer" role="dialog" aria-label="历史对话">
+          <button className="drawer-backdrop" onClick={() => setHistoryOpen(false)} aria-label="关闭" />
+          <div className="drawer-panel">
+            <div className="drawer-head">
+              <span>历史对话</span>
+              <button className="ghost" onClick={() => setHistoryOpen(false)}>
+                关闭
+              </button>
+            </div>
+            {history.length === 0 ? (
+              <p className="drawer-empty">还没有对话。问第一个问题吧。</p>
+            ) : (
+              <ul className="drawer-list">
+                {history.map((item) => (
+                  <li key={item.id}>
+                    <button
+                      className={`drawer-item${item.id === conversationId ? ' is-current' : ''}`}
+                      onClick={() => void openConversation(item.id)}
+                    >
+                      <span className="drawer-title">{item.title}</span>
+                      <span className="drawer-meta">
+                        {item.messageCount} 条消息 · {formatDay(item.createdAt)}
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -266,7 +391,7 @@ function EmptyState({ documents, online }: { documents: number; online: boolean 
         {online === false
           ? '后端没有连上，先在 backend 目录运行 mvn spring-boot:run。'
           : documents === 0
-            ? '资料库还是空的。先在扩展里收藏几篇文章，再回来提问。'
+            ? '资料库还是空的。点上面的「＋ 添加当前页」，或在扩展弹窗里收藏文章。'
             : `资料库里已有 ${documents} 篇资料，可以直接开始。`}
       </p>
       <ul className="empty-tips">
@@ -276,6 +401,22 @@ function EmptyState({ documents, online }: { documents: number; online: boolean 
       </ul>
     </div>
   );
+}
+
+function toMessage(stored: {
+  id: number;
+  role: 'user' | 'assistant';
+  content: string;
+  refused: boolean;
+  claims: ChatClaim[];
+}): Message {
+  return {
+    id: `srv-${stored.id}`,
+    role: stored.role,
+    text: stored.content,
+    status: stored.refused ? 'refused' : 'done',
+    claims: stored.claims ?? [],
+  };
 }
 
 function dedupeCitations(claims: ChatClaim[]): ChatCitation[] {
@@ -292,4 +433,14 @@ function dedupeCitations(claims: ChatClaim[]): ChatCitation[] {
   }
 
   return result;
+}
+
+function formatDay(iso: string): string {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return '';
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  const hours = String(date.getHours()).padStart(2, '0');
+  const minutes = String(date.getMinutes()).padStart(2, '0');
+  return `${month}-${day} ${hours}:${minutes}`;
 }

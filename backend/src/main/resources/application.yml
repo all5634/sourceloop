@@ -18,12 +18,3 @@ spring:
 logging:
   level:
     dev.sourceloop: INFO
-
-sourceloop:
-  llm:
-    # 目前只有假模型。接入真实模型时：
-    #   1. 新增 OpenAiCompatibleClient implements LlmClient，标 @ConditionalOnProperty
-    #      (name = "sourceloop.llm.provider", havingValue = "openai-compatible")
-    #   2. 把下面改成 openai-compatible，并补上 base-url / api-key / model
-    #   3. ChatService 一行都不用改 —— 它只依赖 LlmClient 接口
-    provider: fake

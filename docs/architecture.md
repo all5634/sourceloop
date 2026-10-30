@@ -162,7 +162,8 @@ public record Hit(long chunkId, double score, String scoreKind) {}
 | `GET /api/search?q=&k=` | 已实现 | 纯检索，返回片段与来源，不调用模型 |
 | `POST /api/chat` | 已实现 | SSE 问答 |
 | `POST /api/chat/sync` | 已实现 | 同步问答，测试与 M5 评估用 |
-| `GET /api/conversations/{id}` | 未实现 | 回看会话，M4 |
+| `GET /api/conversations` | 已实现 | 会话列表，最新在前，带消息数 |
+| `GET /api/conversations/{id}` | 已实现 | 回看会话；引用按库内记录还原，不重新核验 |
 | `POST /api/evaluations` | 未实现 | M5 |
 
 错误约定：统一 `{ "code", "message", "details" }`；`409` 表示内容重复（`content_hash` 已存在），前端应提示「已收藏过」而不是报错。
