@@ -224,9 +224,12 @@ CREATE TABLE evaluation_runs (
 
 ## 4. 迁移与初始化
 
-- Flyway，脚本放 `backend/src/main/resources/db/migration`。
+- 迁移脚本放 `backend/src/main/resources/db/migration`，命名沿用 Flyway 约定 `V<序号>__<说明>.sql`。
 - `V1__init.sql` 包含上面全部 DDL。
-- FTS5 是 SQLite 编译选项，需要确认 `sqlite-jdbc` 驱动内置的 SQLite 启用了 FTS5（默认启用）。启动时用一个 `PRAGMA` 探测并 fail-fast，而不是等第一次检索才报错。
+- 执行器是 `dev.sourceloop.persistence.SchemaMigrator`：启动时按文件名顺序执行未应用的脚本，把版本与 SHA-256 校验和记进 `schema_version`。已应用的脚本被改动会直接启动失败。
+- **为什么不用 Flyway**：Flyway 把 SQLite 支持从 core 拆到了 `flyway-database-nc-sqlite`，与 Spring Boot 管理的 Flyway 版本对齐很不稳定。单进程、单文件库的场景下，几十行的迁移器反而更容易验证。文件布局保持 Flyway 兼容，将来要换回去不用改脚本。
+- 脚本由 `SqlScript` 切分，它跟踪 `BEGIN ... END` 深度，不会把 `CREATE TRIGGER` 从中间切断（Spring 自带的 `ScriptUtils` 会切坏）。
+- FTS5 是 SQLite 的编译选项，`sqlite-jdbc` 内置的 SQLite 默认启用。启动时打印 `sqlite_version()` 与 `journal_mode`，出问题先看这两行。
 - 数据库文件默认 `./data/sourceloop.db`，已在 `.gitignore` 中排除。
 
 ## 5. 暂不建的表

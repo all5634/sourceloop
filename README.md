@@ -4,7 +4,7 @@
 
 采集资料 → 建立个人知识库 → 有证据支撑的问答 → 可核验的引用 → 可复现的评估。
 
-> **状态**：第 2 周，M1 采集中。扩展可以采集网页、离线排队、去重上传；后端与检索尚未开始。
+> **状态**：M2 完成。扩展可采集网页并入队重试，后端能入库、切分、建立中文全文索引并检索；问答与评估未开始。
 
 ## 它解决什么问题
 
@@ -20,7 +20,7 @@
 ```
 sourceloop/
 ├── extension/        # 浏览器扩展（WXT + React + TS，Chrome MV3）
-├── backend/          # 后端服务（Java 21 + Spring Boot + SQLite）  [未开始]
+├── backend/          # 后端服务（Java 21 + Spring Boot + SQLite）
 ├── evaluation/       # 实验与评估（Python + pandas）              [未开始]
 ├── docs/             # 架构、数据模型、路线图
 └── README.md
@@ -42,9 +42,26 @@ npm run compile  # 类型检查
 npm test         # 单元测试（vitest）
 ```
 
-### 没有后端也能试
+## 快速开始（后端）
 
-后端要到 M2 才有。先用假后端验证「采集 → 上传 → 去重」这条链路：
+要求 Java 21 + Maven 3.9+。
+
+```bash
+cd backend
+mvn spring-boot:run      # http://127.0.0.1:8080
+mvn test                 # 单元 + 集成测试（含 FTS5 检索、去重、删除）
+```
+
+数据库是 SQLite，首次启动自动建表，文件落在 `backend/data/sourceloop.db`（已 gitignore）。
+
+```bash
+curl http://127.0.0.1:8080/api/health
+curl "http://127.0.0.1:8080/api/search?q=向量检索"
+```
+
+### 只跑扩展（可选）
+
+还没起后端时，可以用假后端验证「采集 → 上传 → 去重」这条链路：
 
 ```bash
 node scripts/mock-backend.mjs   # 监听 127.0.0.1:8080，数据只在内存里
@@ -61,7 +78,7 @@ node scripts/mock-backend.mjs   # 监听 127.0.0.1:8080，数据只在内存里
 ## 技术栈
 
 扩展：WXT 0.21 · React 19 · TypeScript 5.9
-后端：Java 21 · Spring Boot · SQLite + FTS5 · LangChain4j
+后端：Java 21 · Spring Boot 3.5 · SQLite + FTS5 · jieba
 实验：Python 3.13 · pandas · matplotlib
 
 ## 许可

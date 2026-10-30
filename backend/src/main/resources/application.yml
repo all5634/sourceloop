@@ -1,0 +1,20 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: sourceloop
+  datasource:
+    # journal_mode / busy_timeout / foreign_keys 通过 URL 传给 sqlite-jdbc，逐连接生效。
+    # 连接池必须为 1：SQLite 同一时刻只允许一个写事务，池子开大只会把
+    # 「偶发 SQLITE_BUSY」变成「随机报错」。读也不会被拖慢，因为 WAL 下读不阻塞写。
+    url: jdbc:sqlite:./data/sourceloop.db?journal_mode=WAL&busy_timeout=5000&foreign_keys=true
+    driver-class-name: org.sqlite.JDBC
+    hikari:
+      maximum-pool-size: 1
+      minimum-idle: 1
+      pool-name: sqlite-pool
+
+logging:
+  level:
+    dev.sourceloop: INFO
