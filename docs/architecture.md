@@ -151,19 +151,19 @@ public record Hit(long chunkId, double score, String scoreKind) {}
 
 `scoreKind` 存在的原因：不同检索器的分数语义不同（BM25 无上界、cosine 归一化、RRF 是排名融合），混在一起排序或比较是错的。**跨方法比较只能通过指标，不能通过分数。**
 
-## 7. 接口契约（草案，M3 时定稿）
+## 7. 接口契约（已实现部分）
 
-| 接口 | 说明 |
-| --- | --- |
-| `POST /api/documents` | 新增资料（`url` + `title` + `content`，或 `source_type=paste`） |
-| `GET /api/documents` | 列表，游标分页 |
-| `GET /api/documents/{id}` | 详情，含 `status` |
-| `DELETE /api/documents/{id}` | 级联删除 chunks 与引用 |
-| `POST /api/search` | 纯检索，返回片段与来源，不调用模型 |
-| `POST /api/chat` | SSE 问答 |
-| `GET /api/conversations/{id}` | 会话与答案、引用 |
-| `POST /api/evaluations` | 创建评估（`dataset_version` + `config`） |
-| `GET /api/evaluations/{id}` | 指标与状态 |
+| 接口 | 状态 | 说明 |
+| --- | --- | --- |
+| `POST /api/documents` | 已实现 | 新增资料，三层去重 |
+| `GET /api/documents` | 已实现 | 列表，游标分页（`limit` + `beforeId`） |
+| `GET /api/documents/{id}` | 已实现 | 详情 |
+| `DELETE /api/documents/{id}` | 已实现 | 先删片段（触发 FTS 清理）再删资料 |
+| `GET /api/search?q=&k=` | 已实现 | 纯检索，返回片段与来源，不调用模型 |
+| `POST /api/chat` | 已实现 | SSE 问答 |
+| `POST /api/chat/sync` | 已实现 | 同步问答，测试与 M5 评估用 |
+| `GET /api/conversations/{id}` | 未实现 | 回看会话，M4 |
+| `POST /api/evaluations` | 未实现 | M5 |
 
 错误约定：统一 `{ "code", "message", "details" }`；`409` 表示内容重复（`content_hash` 已存在），前端应提示「已收藏过」而不是报错。
 
@@ -190,6 +190,24 @@ public record Hit(long chunkId, double score, String scoreKind) {}
 | 网络不可达 / 超时 | 后端未启动 | 保留在队列，按退避重试 |
 
 CORS：扩展从 `chrome-extension://<id>` 发起请求，后端必须放行该 origin。开发期 `scripts/mock-backend.mjs` 用 `*`；接入 Spring Boot 时改为白名单，并给 manifest 固定 `key`，避免扩展 ID 随安装路径变化。
+
+### 问答的事件契约
+
+`POST /api/chat` 返回 `text/event-stream`，事件顺序固定：
+
+| 事件 | 载荷 |
+| --- | --- |
+| `meta` | `conversationId`、`userMessageId`、`answerId`、`model`、`promptVersion`、`retriever`、`topK`、`hitCount` |
+| `token` | `{ "text": "…" }`，可重复 |
+| `citations` | claim 数组，每条含 `text`、`supported` 与 `citations[]`（`quote`、`verified`、`note`、`content`、`startOffset`、`endOffset`） |
+| `done` | `answerId`、`refused`、`latencyMs`、`tokensIn`、`tokensOut` |
+| `error` | `code`、`message` |
+
+`citations` 在 `done` 之前发出，界面可以先渲染引用再收尾。落库发生在第一个事件之前 —— 前端拿到 `answerId` 时数据已经写完，不会出现「界面有、库里没有」。
+
+**拒答不是异常**：检索为空时直接返回 `refused: true` 且不调用模型。让模型在空上下文上自由发挥，只会得到看起来很合理的编造。
+
+模型调用必须在事务之外执行。连接池只有一个连接，把几十秒的模型延迟包进事务会让整个服务在这段时间里失去响应。
 
 ## 8. 演进边界
 
