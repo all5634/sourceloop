@@ -4,6 +4,9 @@ server:
 spring:
   application:
     name: sourceloop
+  config:
+    # 本地密钥文件（可选，缺失也能启动）。key 只写在这里，绝不进仓库。
+    import: optional:file:./.env[.properties]
   datasource:
     # journal_mode / busy_timeout / foreign_keys 通过 URL 传给 sqlite-jdbc，逐连接生效。
     # 连接池必须为 1：SQLite 同一时刻只允许一个写事务，池子开大只会把
@@ -18,3 +21,14 @@ spring:
 logging:
   level:
     dev.sourceloop: INFO
+
+sourceloop:
+  llm:
+    # provider=fake 用确定性假模型；改成 openai-compatible 走真实接口。
+    # 真实模型的三项配置写在 backend/.env（已 gitignore），不要写进这个文件。
+    provider: ${SOURCELOOP_LLM_PROVIDER:fake}
+    base-url: ${SOURCELOOP_LLM_BASE_URL:https://api.deepseek.com/v1}
+    api-key: ${SOURCELOOP_LLM_API_KEY:}
+    model: ${SOURCELOOP_LLM_MODEL:deepseek-chat}
+    temperature: ${SOURCELOOP_LLM_TEMPERATURE:0.2}
+    max-tokens: ${SOURCELOOP_LLM_MAX_TOKENS:2000}

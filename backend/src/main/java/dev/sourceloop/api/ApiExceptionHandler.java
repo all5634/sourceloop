@@ -6,6 +6,7 @@ import java.util.Map;
 import dev.sourceloop.document.DocumentNotFoundException;
 import dev.sourceloop.document.DuplicateDocumentException;
 import dev.sourceloop.rag.ConversationNotFoundException;
+import dev.sourceloop.rag.LlmException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -51,6 +52,16 @@ public class ApiExceptionHandler {
         body.put("code", "CONVERSATION_NOT_FOUND");
         body.put("message", error.getMessage());
         body.put("conversationId", error.getId());
+        return body;
+    }
+
+    /** 模型侧的问题（鉴权、限流、断网）不是本服务的 500，用 502 区分开。 */
+    @ExceptionHandler(LlmException.class)
+    @ResponseStatus(HttpStatus.BAD_GATEWAY)
+    public Map<String, Object> handleLlm(LlmException error) {
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("code", "MODEL_UNAVAILABLE");
+        body.put("message", error.getMessage());
         return body;
     }
 
