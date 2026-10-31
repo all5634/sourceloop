@@ -69,11 +69,25 @@ node scripts/mock-backend.mjs   # 监听 127.0.0.1:8080，数据只在内存里
 
 后端在线时扩展立刻上传；离线时进队列，按 15s → 1min → 3min → 10min → 30min 退避重试，popup 里能看到「待上传」并手动重试。
 
+### 跑评估
+
+评估用独立数据库，不碰你的资料库：
+
+```bash
+java -jar backend/target/sourceloop-backend-0.1.0.jar --spring.profiles.active=eval
+python evaluation/runner.py --api http://127.0.0.1:8080
+```
+
+结果在 `evaluation/results/<时间戳>/`（`run.json` 明细 + `report.md` 摘要）。指标定义与已知局限见
+[evaluation/README.md](evaluation/README.md)。
+
 ## 文档
 
 - [架构与关键决策](docs/architecture.md)
 - [数据模型](docs/schema.md)
 - [开发路线图与验收标准](docs/roadmap.md)
+- [评估方法与指标](evaluation/README.md)
+- [失败案例集](docs/failure-cases.md)
 
 ## 技术栈
 

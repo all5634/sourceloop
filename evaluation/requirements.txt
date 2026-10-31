@@ -1,0 +1,5 @@
+# 只使用 Python 标准库，不需要安装任何依赖。
+# 保留这个文件是为了明确说明：评估不依赖 pandas / numpy / requests。
+#
+# 运行方式（在仓库根目录）：
+#   python evaluation/runner.py --api http://127.0.0.1:8080

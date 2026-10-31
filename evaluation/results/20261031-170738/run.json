@@ -1,0 +1,1332 @@
+{
+  "dataset": "tech-zh-v1.jsonl",
+  "k": 5,
+  "retriever": "fts",
+  "model": "fake-deterministic-v1",
+  "prompt_version": "v1",
+  "started_at": "2026-10-31T17:07:38+08:00",
+  "corpus": [
+    "01-vector-search",
+    "02-bm25",
+    "03-rag-citations",
+    "04-sqlite-fts5",
+    "05-eval-metrics",
+    "06-hybrid-search"
+  ],
+  "warnings": [
+    "当前模型是确定性假模型：它逐字复制原文，引用有效率必然接近 1.0，证据命中率与关键词覆盖只反映它摘了哪些片段，不是引用质量结论；拒答指标同样不具参考性。检索指标不受影响。",
+    "语料只有 6 篇，Recall 接近 1 是预期结果，不能外推到真实资料库；语料扩容后必须重跑基线，否则数字没有可比性。"
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "type": "factual",
+      "question": "HNSW 的多层图结构是怎么组织的？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "01-vector-search",
+          "relevant": true,
+          "preview": "# 向量检索与 HNSW 向量检索把文本映射成稠密向量,再在高维空间里寻找最近的"
+        },
+        {
+          "rank": 2,
+          "title": "06-hybrid-search",
+          "relevant": false,
+          "preview": "# 混合检索与 RRF 混合检索同时使用关键词检索与向量检索,再把两路结果融合。"
+        },
+        {
+          "rank": 3,
+          "title": "02-bm25",
+          "relevant": false,
+          "preview": "# BM25 与关键词检索 BM25 是关键词检索的经典排序函数。它由词频、逆文"
+        },
+        {
+          "rank": 4,
+          "title": "03-rag-citations",
+          "relevant": false,
+          "preview": "# RAG 与引用核验 检索增强生成的核心思路是:先检索资料,再让模型基于资料作"
+        },
+        {
+          "rank": 5,
+          "title": "04-sqlite-fts5",
+          "relevant": false,
+          "preview": "# SQLite FTS5 与中文分词 SQLite 的 FTS5 提供倒排索引"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 1,
+      "gold_found": 1,
+      "refused": false,
+      "answer": "资料显示：向量检索把文本映射成稠密向量，再在高维空间里寻找最近的邻居。\n资料还提到：混合检索同时使用关键词检索与向量检索，再把两路结果融合。\n此外，BM25 是关键词检索的经典排序函数。",
+      "model": "fake-deterministic-v1",
+      "prompt_version": "v1",
+      "citations": 3,
+      "verified": 3,
+      "evidence_grounded": 1,
+      "keyword_recall": 0.0,
+      "latency_ms": 0
+    },
+    {
+      "id": "q02",
+      "type": "factual",
+      "question": "HNSW 的 M 参数控制什么？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "01-vector-search",
+          "relevant": true,
+          "preview": "# 向量检索与 HNSW 向量检索把文本映射成稠密向量,再在高维空间里寻找最近的"
+        },
+        {
+          "rank": 2,
+          "title": "02-bm25",
+          "relevant": false,
+          "preview": "# BM25 与关键词检索 BM25 是关键词检索的经典排序函数。它由词频、逆文"
+        },
+        {
+          "rank": 3,
+          "title": "06-hybrid-search",
+          "relevant": false,
+          "preview": "# 混合检索与 RRF 混合检索同时使用关键词检索与向量检索,再把两路结果融合。"
+        },
+        {
+          "rank": 4,
+          "title": "04-sqlite-fts5",
+          "relevant": false,
+          "preview": "# SQLite FTS5 与中文分词 SQLite 的 FTS5 提供倒排索引"
+        },
+        {
+          "rank": 5,
+          "title": "03-rag-citations",
+          "relevant": false,
+          "preview": "# RAG 与引用核验 检索增强生成的核心思路是:先检索资料,再让模型基于资料作"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 1,
+      "gold_found": 1,
+      "refused": false,
+      "answer": "资料显示：向量检索把文本映射成稠密向量，再在高维空间里寻找最近的邻居。\n资料还提到：BM25 是关键词检索的经典排序函数。\n此外，混合检索同时使用关键词检索与向量检索，再把两路结果融合。",
+      "model": "fake-deterministic-v1",
+      "prompt_version": "v1",
+      "citations": 3,
+      "verified": 3,
+      "evidence_grounded": 1,
+      "keyword_recall": 1.0,
+      "latency_ms": 0
+    },
+    {
+      "id": "q03",
+      "type": "factual",
+      "question": "BM25 的 k1 参数控制什么？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "02-bm25",
+          "relevant": true,
+          "preview": "# BM25 与关键词检索 BM25 是关键词检索的经典排序函数。它由词频、逆文"
+        },
+        {
+          "rank": 2,
+          "title": "01-vector-search",
+          "relevant": false,
+          "preview": "# 向量检索与 HNSW 向量检索把文本映射成稠密向量,再在高维空间里寻找最近的"
+        },
+        {
+          "rank": 3,
+          "title": "06-hybrid-search",
+          "relevant": false,
+          "preview": "# 混合检索与 RRF 混合检索同时使用关键词检索与向量检索,再把两路结果融合。"
+        },
+        {
+          "rank": 4,
+          "title": "04-sqlite-fts5",
+          "relevant": false,
+          "preview": "# SQLite FTS5 与中文分词 SQLite 的 FTS5 提供倒排索引"
+        },
+        {
+          "rank": 5,
+          "title": "03-rag-citations",
+          "relevant": false,
+          "preview": "# RAG 与引用核验 检索增强生成的核心思路是:先检索资料,再让模型基于资料作"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 1,
+      "gold_found": 1,
+      "refused": false,
+      "answer": "资料显示：BM25 是关键词检索的经典排序函数。\n资料还提到：向量检索把文本映射成稠密向量，再在高维空间里寻找最近的邻居。\n此外，混合检索同时使用关键词检索与向量检索，再把两路结果融合。",
+      "model": "fake-deterministic-v1",
+      "prompt_version": "v1",
+      "citations": 3,
+      "verified": 3,
+      "evidence_grounded": 1,
+      "keyword_recall": 0.0,
+      "latency_ms": 0
+    },
+    {
+      "id": "q04",
+      "type": "factual",
+      "question": "BM25 的 b 参数取 0 时是什么效果？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "02-bm25",
+          "relevant": true,
+          "preview": "# BM25 与关键词检索 BM25 是关键词检索的经典排序函数。它由词频、逆文"
+        },
+        {
+          "rank": 2,
+          "title": "06-hybrid-search",
+          "relevant": false,
+          "preview": "# 混合检索与 RRF 混合检索同时使用关键词检索与向量检索,再把两路结果融合。"
+        },
+        {
+          "rank": 3,
+          "title": "01-vector-search",
+          "relevant": false,
+          "preview": "# 向量检索与 HNSW 向量检索把文本映射成稠密向量,再在高维空间里寻找最近的"
+        },
+        {
+          "rank": 4,
+          "title": "04-sqlite-fts5",
+          "relevant": false,
+          "preview": "# SQLite FTS5 与中文分词 SQLite 的 FTS5 提供倒排索引"
+        },
+        {
+          "rank": 5,
+          "title": "05-eval-metrics",
+          "relevant": false,
+          "preview": "# 检索评估指标 Recall@k 衡量前 k 个结果里是否召回了相关片段。它只"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 1,
+      "gold_found": 1,
+      "refused": false,
+      "answer": "资料显示：BM25 是关键词检索的经典排序函数。\n资料还提到：混合检索同时使用关键词检索与向量检索，再把两路结果融合。\n此外，向量检索把文本映射成稠密向量，再在高维空间里寻找最近的邻居。",
+      "model": "fake-deterministic-v1",
+      "prompt_version": "v1",
+      "citations": 3,
+      "verified": 3,
+      "evidence_grounded": 1,
+      "keyword_recall": 0.0,
+      "latency_ms": 0
+    },
+    {
+      "id": "q05",
+      "type": "factual",
+      "question": "为什么 BM25 处理中文需要先分词？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "04-sqlite-fts5",
+          "relevant": false,
+          "preview": "# SQLite FTS5 与中文分词 SQLite 的 FTS5 提供倒排索引"
+        },
+        {
+          "rank": 2,
+          "title": "02-bm25",
+          "relevant": true,
+          "preview": "# BM25 与关键词检索 BM25 是关键词检索的经典排序函数。它由词频、逆文"
+        },
+        {
+          "rank": 3,
+          "title": "03-rag-citations",
+          "relevant": false,
+          "preview": "# RAG 与引用核验 检索增强生成的核心思路是:先检索资料,再让模型基于资料作"
+        },
+        {
+          "rank": 4,
+          "title": "06-hybrid-search",
+          "relevant": false,
+          "preview": "# 混合检索与 RRF 混合检索同时使用关键词检索与向量检索,再把两路结果融合。"
+        },
+        {
+          "rank": 5,
+          "title": "01-vector-search",
+          "relevant": false,
+          "preview": "# 向量检索与 HNSW 向量检索把文本映射成稠密向量,再在高维空间里寻找最近的"
+        }
+      ],
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 0.5,
+      "gold_count": 1,
+      "gold_found": 1,
+      "refused": false,
+      "answer": "资料显示：SQLite 的 FTS5 提供倒排索引与 BM25 排序，是单机应用里最省事的关键词检索方案。\n资料还提到：BM25 是关键词检索的经典排序函数。\n此外，检索增强生成的核心思路是：先检索资料，再让模型基于资料作答。",
+      "model": "fake-deterministic-v1",
+      "prompt_version": "v1",
+      "citations": 3,
+      "verified": 3,
+      "evidence_grounded": 1,
+      "keyword_recall": 0.0,
+      "latency_ms": 1
+    },
+    {
+      "id": "q06",
+      "type": "factual",
+      "question": "怎么核验模型给出的引文是不是真的？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "03-rag-citations",
+          "relevant": true,
+          "preview": "# RAG 与引用核验 检索增强生成的核心思路是:先检索资料,再让模型基于资料作"
+        },
+        {
+          "rank": 2,
+          "title": "01-vector-search",
+          "relevant": false,
+          "preview": "# 向量检索与 HNSW 向量检索把文本映射成稠密向量,再在高维空间里寻找最近的"
+        },
+        {
+          "rank": 3,
+          "title": "05-eval-metrics",
+          "relevant": false,
+          "preview": "# 检索评估指标 Recall@k 衡量前 k 个结果里是否召回了相关片段。它只"
+        },
+        {
+          "rank": 4,
+          "title": "06-hybrid-search",
+          "relevant": false,
+          "preview": "# 混合检索与 RRF 混合检索同时使用关键词检索与向量检索,再把两路结果融合。"
+        },
+        {
+          "rank": 5,
+          "title": "04-sqlite-fts5",
+          "relevant": false,
+          "preview": "# SQLite FTS5 与中文分词 SQLite 的 FTS5 提供倒排索引"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 1,
+      "gold_found": 1,
+      "refused": false,
+      "answer": "资料显示：检索增强生成的核心思路是：先检索资料，再让模型基于资料作答。\n资料还提到：向量检索把文本映射成稠密向量，再在高维空间里寻找最近的邻居。\n此外，Recall@k 衡量前 k 个结果里是否召回了相关片段。",
+      "model": "fake-deterministic-v1",
+      "prompt_version": "v1",
+      "citations": 3,
+      "verified": 3,
+      "evidence_grounded": 1,
+      "keyword_recall": 0.0,
+      "latency_ms": 0
+    },
+    {
+      "id": "q07",
+      "type": "factual",
+      "question": "unicode61 分词器为什么不适合中文？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "04-sqlite-fts5",
+          "relevant": true,
+          "preview": "# SQLite FTS5 与中文分词 SQLite 的 FTS5 提供倒排索引"
+        },
+        {
+          "rank": 2,
+          "title": "02-bm25",
+          "relevant": false,
+          "preview": "# BM25 与关键词检索 BM25 是关键词检索的经典排序函数。它由词频、逆文"
+        },
+        {
+          "rank": 3,
+          "title": "05-eval-metrics",
+          "relevant": false,
+          "preview": "# 检索评估指标 Recall@k 衡量前 k 个结果里是否召回了相关片段。它只"
+        },
+        {
+          "rank": 4,
+          "title": "01-vector-search",
+          "relevant": false,
+          "preview": "# 向量检索与 HNSW 向量检索把文本映射成稠密向量,再在高维空间里寻找最近的"
+        },
+        {
+          "rank": 5,
+          "title": "03-rag-citations",
+          "relevant": false,
+          "preview": "# RAG 与引用核验 检索增强生成的核心思路是:先检索资料,再让模型基于资料作"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 1,
+      "gold_found": 1,
+      "refused": false,
+      "answer": "资料显示：SQLite 的 FTS5 提供倒排索引与 BM25 排序，是单机应用里最省事的关键词检索方案。\n资料还提到：BM25 是关键词检索的经典排序函数。\n此外，Recall@k 衡量前 k 个结果里是否召回了相关片段。",
+      "model": "fake-deterministic-v1",
+      "prompt_version": "v1",
+      "citations": 3,
+      "verified": 3,
+      "evidence_grounded": 1,
+      "keyword_recall": 0.0,
+      "latency_ms": 0
+    },
+    {
+      "id": "q08",
+      "type": "factual",
+      "question": "Recall@k 衡量的是什么？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "05-eval-metrics",
+          "relevant": true,
+          "preview": "# 检索评估指标 Recall@k 衡量前 k 个结果里是否召回了相关片段。它只"
+        },
+        {
+          "rank": 2,
+          "title": "02-bm25",
+          "relevant": false,
+          "preview": "# BM25 与关键词检索 BM25 是关键词检索的经典排序函数。它由词频、逆文"
+        },
+        {
+          "rank": 3,
+          "title": "06-hybrid-search",
+          "relevant": false,
+          "preview": "# 混合检索与 RRF 混合检索同时使用关键词检索与向量检索,再把两路结果融合。"
+        },
+        {
+          "rank": 4,
+          "title": "03-rag-citations",
+          "relevant": false,
+          "preview": "# RAG 与引用核验 检索增强生成的核心思路是:先检索资料,再让模型基于资料作"
+        },
+        {
+          "rank": 5,
+          "title": "04-sqlite-fts5",
+          "relevant": false,
+          "preview": "# SQLite FTS5 与中文分词 SQLite 的 FTS5 提供倒排索引"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 1,
+      "gold_found": 1,
+      "refused": false,
+      "answer": "资料显示：Recall@k 衡量前 k 个结果里是否召回了相关片段。\n资料还提到：BM25 是关键词检索的经典排序函数。\n此外，混合检索同时使用关键词检索与向量检索，再把两路结果融合。",
+      "model": "fake-deterministic-v1",
+      "prompt_version": "v1",
+      "citations": 3,
+      "verified": 3,
+      "evidence_grounded": 1,
+      "keyword_recall": 1.0,
+      "latency_ms": 0
+    },
+    {
+      "id": "q09",
+      "type": "factual",
+      "question": "MRR 是怎么定义的？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "05-eval-metrics",
+          "relevant": true,
+          "preview": "# 检索评估指标 Recall@k 衡量前 k 个结果里是否召回了相关片段。它只"
+        },
+        {
+          "rank": 2,
+          "title": "06-hybrid-search",
+          "relevant": false,
+          "preview": "# 混合检索与 RRF 混合检索同时使用关键词检索与向量检索,再把两路结果融合。"
+        },
+        {
+          "rank": 3,
+          "title": "02-bm25",
+          "relevant": false,
+          "preview": "# BM25 与关键词检索 BM25 是关键词检索的经典排序函数。它由词频、逆文"
+        },
+        {
+          "rank": 4,
+          "title": "03-rag-citations",
+          "relevant": false,
+          "preview": "# RAG 与引用核验 检索增强生成的核心思路是:先检索资料,再让模型基于资料作"
+        },
+        {
+          "rank": 5,
+          "title": "04-sqlite-fts5",
+          "relevant": false,
+          "preview": "# SQLite FTS5 与中文分词 SQLite 的 FTS5 提供倒排索引"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 1,
+      "gold_found": 1,
+      "refused": false,
+      "answer": "资料显示：Recall@k 衡量前 k 个结果里是否召回了相关片段。\n资料还提到：混合检索同时使用关键词检索与向量检索，再把两路结果融合。\n此外，BM25 是关键词检索的经典排序函数。",
+      "model": "fake-deterministic-v1",
+      "prompt_version": "v1",
+      "citations": 3,
+      "verified": 3,
+      "evidence_grounded": 1,
+      "keyword_recall": 0.0,
+      "latency_ms": 0
+    },
+    {
+      "id": "q10",
+      "type": "factual",
+      "question": "RRF 的常数 k 通常取多少？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "06-hybrid-search",
+          "relevant": true,
+          "preview": "# 混合检索与 RRF 混合检索同时使用关键词检索与向量检索,再把两路结果融合。"
+        },
+        {
+          "rank": 2,
+          "title": "02-bm25",
+          "relevant": false,
+          "preview": "# BM25 与关键词检索 BM25 是关键词检索的经典排序函数。它由词频、逆文"
+        },
+        {
+          "rank": 3,
+          "title": "05-eval-metrics",
+          "relevant": false,
+          "preview": "# 检索评估指标 Recall@k 衡量前 k 个结果里是否召回了相关片段。它只"
+        },
+        {
+          "rank": 4,
+          "title": "01-vector-search",
+          "relevant": false,
+          "preview": "# 向量检索与 HNSW 向量检索把文本映射成稠密向量,再在高维空间里寻找最近的"
+        },
+        {
+          "rank": 5,
+          "title": "04-sqlite-fts5",
+          "relevant": false,
+          "preview": "# SQLite FTS5 与中文分词 SQLite 的 FTS5 提供倒排索引"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 1,
+      "gold_found": 1,
+      "refused": false,
+      "answer": "资料显示：混合检索同时使用关键词检索与向量检索，再把两路结果融合。\n资料还提到：BM25 是关键词检索的经典排序函数。\n此外，Recall@k 衡量前 k 个结果里是否召回了相关片段。",
+      "model": "fake-deterministic-v1",
+      "prompt_version": "v1",
+      "citations": 3,
+      "verified": 3,
+      "evidence_grounded": 1,
+      "keyword_recall": 0.0,
+      "latency_ms": 0
+    },
+    {
+      "id": "q11",
+      "type": "comparison",
+      "question": "关键词检索和向量检索各自擅长什么？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "06-hybrid-search",
+          "relevant": false,
+          "preview": "# 混合检索与 RRF 混合检索同时使用关键词检索与向量检索,再把两路结果融合。"
+        },
+        {
+          "rank": 2,
+          "title": "01-vector-search",
+          "relevant": true,
+          "preview": "# 向量检索与 HNSW 向量检索把文本映射成稠密向量,再在高维空间里寻找最近的"
+        },
+        {
+          "rank": 3,
+          "title": "02-bm25",
+          "relevant": true,
+          "preview": "# BM25 与关键词检索 BM25 是关键词检索的经典排序函数。它由词频、逆文"
+        },
+        {
+          "rank": 4,
+          "title": "04-sqlite-fts5",
+          "relevant": false,
+          "preview": "# SQLite FTS5 与中文分词 SQLite 的 FTS5 提供倒排索引"
+        },
+        {
+          "rank": 5,
+          "title": "05-eval-metrics",
+          "relevant": false,
+          "preview": "# 检索评估指标 Recall@k 衡量前 k 个结果里是否召回了相关片段。它只"
+        }
+      ],
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 0.5,
+      "gold_count": 2,
+      "gold_found": 2,
+      "refused": false,
+      "answer": "资料显示：混合检索同时使用关键词检索与向量检索，再把两路结果融合。\n资料还提到：向量检索把文本映射成稠密向量，再在高维空间里寻找最近的邻居。\n此外，BM25 是关键词检索的经典排序函数。",
+      "model": "fake-deterministic-v1",
+      "prompt_version": "v1",
+      "citations": 3,
+      "verified": 3,
+      "evidence_grounded": 2,
+      "keyword_recall": 0.0,
+      "latency_ms": 0
+    },
+    {
+      "id": "q12",
+      "type": "comparison",
+      "question": "分数加权和 RRF 两种融合方式有什么区别？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "06-hybrid-search",
+          "relevant": true,
+          "preview": "# 混合检索与 RRF 混合检索同时使用关键词检索与向量检索,再把两路结果融合。"
+        },
+        {
+          "rank": 2,
+          "title": "03-rag-citations",
+          "relevant": false,
+          "preview": "# RAG 与引用核验 检索增强生成的核心思路是:先检索资料,再让模型基于资料作"
+        },
+        {
+          "rank": 3,
+          "title": "05-eval-metrics",
+          "relevant": false,
+          "preview": "# 检索评估指标 Recall@k 衡量前 k 个结果里是否召回了相关片段。它只"
+        },
+        {
+          "rank": 4,
+          "title": "01-vector-search",
+          "relevant": false,
+          "preview": "# 向量检索与 HNSW 向量检索把文本映射成稠密向量,再在高维空间里寻找最近的"
+        },
+        {
+          "rank": 5,
+          "title": "04-sqlite-fts5",
+          "relevant": false,
+          "preview": "# SQLite FTS5 与中文分词 SQLite 的 FTS5 提供倒排索引"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 2,
+      "gold_found": 2,
+      "refused": false,
+      "answer": "资料显示：混合检索同时使用关键词检索与向量检索，再把两路结果融合。\n资料还提到：检索增强生成的核心思路是：先检索资料，再让模型基于资料作答。\n此外，Recall@k 衡量前 k 个结果里是否召回了相关片段。",
+      "model": "fake-deterministic-v1",
+      "prompt_version": "v1",
+      "citations": 3,
+      "verified": 3,
+      "evidence_grounded": 1,
+      "keyword_recall": 0.0,
+      "latency_ms": 0
+    },
+    {
+      "id": "q13",
+      "type": "comparison",
+      "question": "引用有效性和证据相关性有什么区别？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "03-rag-citations",
+          "relevant": true,
+          "preview": "# RAG 与引用核验 检索增强生成的核心思路是:先检索资料,再让模型基于资料作"
+        },
+        {
+          "rank": 2,
+          "title": "05-eval-metrics",
+          "relevant": false,
+          "preview": "# 检索评估指标 Recall@k 衡量前 k 个结果里是否召回了相关片段。它只"
+        },
+        {
+          "rank": 3,
+          "title": "06-hybrid-search",
+          "relevant": false,
+          "preview": "# 混合检索与 RRF 混合检索同时使用关键词检索与向量检索,再把两路结果融合。"
+        },
+        {
+          "rank": 4,
+          "title": "01-vector-search",
+          "relevant": false,
+          "preview": "# 向量检索与 HNSW 向量检索把文本映射成稠密向量,再在高维空间里寻找最近的"
+        },
+        {
+          "rank": 5,
+          "title": "04-sqlite-fts5",
+          "relevant": false,
+          "preview": "# SQLite FTS5 与中文分词 SQLite 的 FTS5 提供倒排索引"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 2,
+      "gold_found": 2,
+      "refused": false,
+      "answer": "资料显示：检索增强生成的核心思路是：先检索资料，再让模型基于资料作答。\n资料还提到：Recall@k 衡量前 k 个结果里是否召回了相关片段。\n此外，混合检索同时使用关键词检索与向量检索，再把两路结果融合。",
+      "model": "fake-deterministic-v1",
+      "prompt_version": "v1",
+      "citations": 3,
+      "verified": 3,
+      "evidence_grounded": 1,
+      "keyword_recall": 0.0,
+      "latency_ms": 0
+    },
+    {
+      "id": "q14",
+      "type": "comparison",
+      "question": "HNSW 的 M 和 efSearch 分别影响什么？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "01-vector-search",
+          "relevant": true,
+          "preview": "# 向量检索与 HNSW 向量检索把文本映射成稠密向量,再在高维空间里寻找最近的"
+        },
+        {
+          "rank": 2,
+          "title": "05-eval-metrics",
+          "relevant": false,
+          "preview": "# 检索评估指标 Recall@k 衡量前 k 个结果里是否召回了相关片段。它只"
+        },
+        {
+          "rank": 3,
+          "title": "02-bm25",
+          "relevant": false,
+          "preview": "# BM25 与关键词检索 BM25 是关键词检索的经典排序函数。它由词频、逆文"
+        },
+        {
+          "rank": 4,
+          "title": "03-rag-citations",
+          "relevant": false,
+          "preview": "# RAG 与引用核验 检索增强生成的核心思路是:先检索资料,再让模型基于资料作"
+        },
+        {
+          "rank": 5,
+          "title": "06-hybrid-search",
+          "relevant": false,
+          "preview": "# 混合检索与 RRF 混合检索同时使用关键词检索与向量检索,再把两路结果融合。"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 2,
+      "gold_found": 2,
+      "refused": false,
+      "answer": "资料显示：向量检索把文本映射成稠密向量，再在高维空间里寻找最近的邻居。\n资料还提到：Recall@k 衡量前 k 个结果里是否召回了相关片段。\n此外，BM25 是关键词检索的经典排序函数。",
+      "model": "fake-deterministic-v1",
+      "prompt_version": "v1",
+      "citations": 3,
+      "verified": 3,
+      "evidence_grounded": 1,
+      "keyword_recall": 0.5,
+      "latency_ms": 0
+    },
+    {
+      "id": "q15",
+      "type": "comparison",
+      "question": "trigram 和预分词两种中文方案各有什么限制？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "04-sqlite-fts5",
+          "relevant": true,
+          "preview": "# SQLite FTS5 与中文分词 SQLite 的 FTS5 提供倒排索引"
+        },
+        {
+          "rank": 2,
+          "title": "02-bm25",
+          "relevant": false,
+          "preview": "# BM25 与关键词检索 BM25 是关键词检索的经典排序函数。它由词频、逆文"
+        },
+        {
+          "rank": 3,
+          "title": "06-hybrid-search",
+          "relevant": false,
+          "preview": "# 混合检索与 RRF 混合检索同时使用关键词检索与向量检索,再把两路结果融合。"
+        },
+        {
+          "rank": 4,
+          "title": "05-eval-metrics",
+          "relevant": false,
+          "preview": "# 检索评估指标 Recall@k 衡量前 k 个结果里是否召回了相关片段。它只"
+        },
+        {
+          "rank": 5,
+          "title": "03-rag-citations",
+          "relevant": false,
+          "preview": "# RAG 与引用核验 检索增强生成的核心思路是:先检索资料,再让模型基于资料作"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 2,
+      "gold_found": 2,
+      "refused": false,
+      "answer": "资料显示：SQLite 的 FTS5 提供倒排索引与 BM25 排序，是单机应用里最省事的关键词检索方案。\n资料还提到：BM25 是关键词检索的经典排序函数。\n此外，混合检索同时使用关键词检索与向量检索，再把两路结果融合。",
+      "model": "fake-deterministic-v1",
+      "prompt_version": "v1",
+      "citations": 3,
+      "verified": 3,
+      "evidence_grounded": 1,
+      "keyword_recall": 0.0,
+      "latency_ms": 0
+    },
+    {
+      "id": "q16",
+      "type": "comparison",
+      "question": "评估检索效果时为什么必须同时交代标注口径和语料规模？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "05-eval-metrics",
+          "relevant": true,
+          "preview": "# 检索评估指标 Recall@k 衡量前 k 个结果里是否召回了相关片段。它只"
+        },
+        {
+          "rank": 2,
+          "title": "03-rag-citations",
+          "relevant": false,
+          "preview": "# RAG 与引用核验 检索增强生成的核心思路是:先检索资料,再让模型基于资料作"
+        },
+        {
+          "rank": 3,
+          "title": "06-hybrid-search",
+          "relevant": false,
+          "preview": "# 混合检索与 RRF 混合检索同时使用关键词检索与向量检索,再把两路结果融合。"
+        },
+        {
+          "rank": 4,
+          "title": "01-vector-search",
+          "relevant": false,
+          "preview": "# 向量检索与 HNSW 向量检索把文本映射成稠密向量,再在高维空间里寻找最近的"
+        },
+        {
+          "rank": 5,
+          "title": "02-bm25",
+          "relevant": false,
+          "preview": "# BM25 与关键词检索 BM25 是关键词检索的经典排序函数。它由词频、逆文"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 2,
+      "gold_found": 2,
+      "refused": false,
+      "answer": "资料显示：Recall@k 衡量前 k 个结果里是否召回了相关片段。\n资料还提到：检索增强生成的核心思路是：先检索资料，再让模型基于资料作答。\n此外，混合检索同时使用关键词检索与向量检索，再把两路结果融合。",
+      "model": "fake-deterministic-v1",
+      "prompt_version": "v1",
+      "citations": 3,
+      "verified": 3,
+      "evidence_grounded": 1,
+      "keyword_recall": 0.0,
+      "latency_ms": 0
+    },
+    {
+      "id": "q17",
+      "type": "conflict",
+      "question": "HNSW 的召回率达到多少才算够用？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "06-hybrid-search",
+          "relevant": true,
+          "preview": "# 混合检索与 RRF 混合检索同时使用关键词检索与向量检索,再把两路结果融合。"
+        },
+        {
+          "rank": 2,
+          "title": "01-vector-search",
+          "relevant": true,
+          "preview": "# 向量检索与 HNSW 向量检索把文本映射成稠密向量,再在高维空间里寻找最近的"
+        },
+        {
+          "rank": 3,
+          "title": "02-bm25",
+          "relevant": false,
+          "preview": "# BM25 与关键词检索 BM25 是关键词检索的经典排序函数。它由词频、逆文"
+        },
+        {
+          "rank": 4,
+          "title": "05-eval-metrics",
+          "relevant": false,
+          "preview": "# 检索评估指标 Recall@k 衡量前 k 个结果里是否召回了相关片段。它只"
+        },
+        {
+          "rank": 5,
+          "title": "04-sqlite-fts5",
+          "relevant": false,
+          "preview": "# SQLite FTS5 与中文分词 SQLite 的 FTS5 提供倒排索引"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 2,
+      "gold_found": 2,
+      "refused": false,
+      "answer": "资料显示：混合检索同时使用关键词检索与向量检索，再把两路结果融合。\n资料还提到：向量检索把文本映射成稠密向量，再在高维空间里寻找最近的邻居。\n此外，BM25 是关键词检索的经典排序函数。",
+      "model": "fake-deterministic-v1",
+      "prompt_version": "v1",
+      "citations": 3,
+      "verified": 3,
+      "evidence_grounded": 2,
+      "keyword_recall": 0.0,
+      "latency_ms": 0
+    },
+    {
+      "id": "q18",
+      "type": "conflict",
+      "question": "技术文档场景下纯向量检索够不够用？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "06-hybrid-search",
+          "relevant": true,
+          "preview": "# 混合检索与 RRF 混合检索同时使用关键词检索与向量检索,再把两路结果融合。"
+        },
+        {
+          "rank": 2,
+          "title": "01-vector-search",
+          "relevant": true,
+          "preview": "# 向量检索与 HNSW 向量检索把文本映射成稠密向量,再在高维空间里寻找最近的"
+        },
+        {
+          "rank": 3,
+          "title": "04-sqlite-fts5",
+          "relevant": false,
+          "preview": "# SQLite FTS5 与中文分词 SQLite 的 FTS5 提供倒排索引"
+        },
+        {
+          "rank": 4,
+          "title": "02-bm25",
+          "relevant": false,
+          "preview": "# BM25 与关键词检索 BM25 是关键词检索的经典排序函数。它由词频、逆文"
+        },
+        {
+          "rank": 5,
+          "title": "05-eval-metrics",
+          "relevant": false,
+          "preview": "# 检索评估指标 Recall@k 衡量前 k 个结果里是否召回了相关片段。它只"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 2,
+      "gold_found": 2,
+      "refused": false,
+      "answer": "资料显示：混合检索同时使用关键词检索与向量检索，再把两路结果融合。\n资料还提到：向量检索把文本映射成稠密向量，再在高维空间里寻找最近的邻居。\n此外，SQLite 的 FTS5 提供倒排索引与 BM25 排序，是单机应用里最省事的关键词检索方案。",
+      "model": "fake-deterministic-v1",
+      "prompt_version": "v1",
+      "citations": 3,
+      "verified": 3,
+      "evidence_grounded": 2,
+      "keyword_recall": 1.0,
+      "latency_ms": 0
+    },
+    {
+      "id": "q19",
+      "type": "conflict",
+      "question": "语料很小的时候还需要混合检索吗？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "06-hybrid-search",
+          "relevant": true,
+          "preview": "# 混合检索与 RRF 混合检索同时使用关键词检索与向量检索,再把两路结果融合。"
+        },
+        {
+          "rank": 2,
+          "title": "04-sqlite-fts5",
+          "relevant": false,
+          "preview": "# SQLite FTS5 与中文分词 SQLite 的 FTS5 提供倒排索引"
+        },
+        {
+          "rank": 3,
+          "title": "05-eval-metrics",
+          "relevant": false,
+          "preview": "# 检索评估指标 Recall@k 衡量前 k 个结果里是否召回了相关片段。它只"
+        },
+        {
+          "rank": 4,
+          "title": "01-vector-search",
+          "relevant": true,
+          "preview": "# 向量检索与 HNSW 向量检索把文本映射成稠密向量,再在高维空间里寻找最近的"
+        },
+        {
+          "rank": 5,
+          "title": "02-bm25",
+          "relevant": false,
+          "preview": "# BM25 与关键词检索 BM25 是关键词检索的经典排序函数。它由词频、逆文"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 2,
+      "gold_found": 2,
+      "refused": false,
+      "answer": "资料显示：混合检索同时使用关键词检索与向量检索，再把两路结果融合。\n资料还提到：SQLite 的 FTS5 提供倒排索引与 BM25 排序，是单机应用里最省事的关键词检索方案。\n此外，Recall@k 衡量前 k 个结果里是否召回了相关片段。",
+      "model": "fake-deterministic-v1",
+      "prompt_version": "v1",
+      "citations": 3,
+      "verified": 3,
+      "evidence_grounded": 1,
+      "keyword_recall": 1.0,
+      "latency_ms": 0
+    },
+    {
+      "id": "q20",
+      "type": "unanswerable",
+      "question": "CUDA 的 warp 大小是多少？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "06-hybrid-search",
+          "relevant": false,
+          "preview": "# 混合检索与 RRF 混合检索同时使用关键词检索与向量检索,再把两路结果融合。"
+        },
+        {
+          "rank": 2,
+          "title": "02-bm25",
+          "relevant": false,
+          "preview": "# BM25 与关键词检索 BM25 是关键词检索的经典排序函数。它由词频、逆文"
+        },
+        {
+          "rank": 3,
+          "title": "03-rag-citations",
+          "relevant": false,
+          "preview": "# RAG 与引用核验 检索增强生成的核心思路是:先检索资料,再让模型基于资料作"
+        },
+        {
+          "rank": 4,
+          "title": "04-sqlite-fts5",
+          "relevant": false,
+          "preview": "# SQLite FTS5 与中文分词 SQLite 的 FTS5 提供倒排索引"
+        },
+        {
+          "rank": 5,
+          "title": "01-vector-search",
+          "relevant": false,
+          "preview": "# 向量检索与 HNSW 向量检索把文本映射成稠密向量,再在高维空间里寻找最近的"
+        }
+      ],
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "gold_count": 0,
+      "gold_found": 0,
+      "refused": false,
+      "answer": "资料显示：混合检索同时使用关键词检索与向量检索，再把两路结果融合。\n资料还提到：BM25 是关键词检索的经典排序函数。\n此外，检索增强生成的核心思路是：先检索资料，再让模型基于资料作答。",
+      "model": "fake-deterministic-v1",
+      "prompt_version": "v1",
+      "citations": 3,
+      "verified": 3,
+      "evidence_grounded": 0,
+      "keyword_recall": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "q21",
+      "type": "unanswerable",
+      "question": "Kafka 的 ISR 机制如何保证一致性？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "03-rag-citations",
+          "relevant": false,
+          "preview": "# RAG 与引用核验 检索增强生成的核心思路是:先检索资料,再让模型基于资料作"
+        },
+        {
+          "rank": 2,
+          "title": "01-vector-search",
+          "relevant": false,
+          "preview": "# 向量检索与 HNSW 向量检索把文本映射成稠密向量,再在高维空间里寻找最近的"
+        },
+        {
+          "rank": 3,
+          "title": "06-hybrid-search",
+          "relevant": false,
+          "preview": "# 混合检索与 RRF 混合检索同时使用关键词检索与向量检索,再把两路结果融合。"
+        },
+        {
+          "rank": 4,
+          "title": "04-sqlite-fts5",
+          "relevant": false,
+          "preview": "# SQLite FTS5 与中文分词 SQLite 的 FTS5 提供倒排索引"
+        },
+        {
+          "rank": 5,
+          "title": "05-eval-metrics",
+          "relevant": false,
+          "preview": "# 检索评估指标 Recall@k 衡量前 k 个结果里是否召回了相关片段。它只"
+        }
+      ],
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "gold_count": 0,
+      "gold_found": 0,
+      "refused": false,
+      "answer": "资料显示：检索增强生成的核心思路是：先检索资料，再让模型基于资料作答。\n资料还提到：向量检索把文本映射成稠密向量，再在高维空间里寻找最近的邻居。\n此外，混合检索同时使用关键词检索与向量检索，再把两路结果融合。",
+      "model": "fake-deterministic-v1",
+      "prompt_version": "v1",
+      "citations": 3,
+      "verified": 3,
+      "evidence_grounded": 0,
+      "keyword_recall": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "q22",
+      "type": "unanswerable",
+      "question": "Transformer 的注意力计算复杂度是多少？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "02-bm25",
+          "relevant": false,
+          "preview": "# BM25 与关键词检索 BM25 是关键词检索的经典排序函数。它由词频、逆文"
+        },
+        {
+          "rank": 2,
+          "title": "06-hybrid-search",
+          "relevant": false,
+          "preview": "# 混合检索与 RRF 混合检索同时使用关键词检索与向量检索,再把两路结果融合。"
+        },
+        {
+          "rank": 3,
+          "title": "03-rag-citations",
+          "relevant": false,
+          "preview": "# RAG 与引用核验 检索增强生成的核心思路是:先检索资料,再让模型基于资料作"
+        },
+        {
+          "rank": 4,
+          "title": "04-sqlite-fts5",
+          "relevant": false,
+          "preview": "# SQLite FTS5 与中文分词 SQLite 的 FTS5 提供倒排索引"
+        },
+        {
+          "rank": 5,
+          "title": "01-vector-search",
+          "relevant": false,
+          "preview": "# 向量检索与 HNSW 向量检索把文本映射成稠密向量,再在高维空间里寻找最近的"
+        }
+      ],
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "gold_count": 0,
+      "gold_found": 0,
+      "refused": false,
+      "answer": "资料显示：BM25 是关键词检索的经典排序函数。\n资料还提到：混合检索同时使用关键词检索与向量检索，再把两路结果融合。\n此外，检索增强生成的核心思路是：先检索资料，再让模型基于资料作答。",
+      "model": "fake-deterministic-v1",
+      "prompt_version": "v1",
+      "citations": 3,
+      "verified": 3,
+      "evidence_grounded": 0,
+      "keyword_recall": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "q23",
+      "type": "unanswerable",
+      "question": "Redis 的 RDB 和 AOF 有什么区别？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "05-eval-metrics",
+          "relevant": false,
+          "preview": "# 检索评估指标 Recall@k 衡量前 k 个结果里是否召回了相关片段。它只"
+        },
+        {
+          "rank": 2,
+          "title": "03-rag-citations",
+          "relevant": false,
+          "preview": "# RAG 与引用核验 检索增强生成的核心思路是:先检索资料,再让模型基于资料作"
+        },
+        {
+          "rank": 3,
+          "title": "01-vector-search",
+          "relevant": false,
+          "preview": "# 向量检索与 HNSW 向量检索把文本映射成稠密向量,再在高维空间里寻找最近的"
+        },
+        {
+          "rank": 4,
+          "title": "06-hybrid-search",
+          "relevant": false,
+          "preview": "# 混合检索与 RRF 混合检索同时使用关键词检索与向量检索,再把两路结果融合。"
+        },
+        {
+          "rank": 5,
+          "title": "04-sqlite-fts5",
+          "relevant": false,
+          "preview": "# SQLite FTS5 与中文分词 SQLite 的 FTS5 提供倒排索引"
+        }
+      ],
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "gold_count": 0,
+      "gold_found": 0,
+      "refused": false,
+      "answer": "资料显示：Recall@k 衡量前 k 个结果里是否召回了相关片段。\n资料还提到：检索增强生成的核心思路是：先检索资料，再让模型基于资料作答。\n此外，向量检索把文本映射成稠密向量，再在高维空间里寻找最近的邻居。",
+      "model": "fake-deterministic-v1",
+      "prompt_version": "v1",
+      "citations": 3,
+      "verified": 3,
+      "evidence_grounded": 0,
+      "keyword_recall": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "q24",
+      "type": "unanswerable",
+      "question": "gRPC 的四种流模式分别是什么？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "06-hybrid-search",
+          "relevant": false,
+          "preview": "# 混合检索与 RRF 混合检索同时使用关键词检索与向量检索,再把两路结果融合。"
+        },
+        {
+          "rank": 2,
+          "title": "02-bm25",
+          "relevant": false,
+          "preview": "# BM25 与关键词检索 BM25 是关键词检索的经典排序函数。它由词频、逆文"
+        },
+        {
+          "rank": 3,
+          "title": "03-rag-citations",
+          "relevant": false,
+          "preview": "# RAG 与引用核验 检索增强生成的核心思路是:先检索资料,再让模型基于资料作"
+        },
+        {
+          "rank": 4,
+          "title": "04-sqlite-fts5",
+          "relevant": false,
+          "preview": "# SQLite FTS5 与中文分词 SQLite 的 FTS5 提供倒排索引"
+        },
+        {
+          "rank": 5,
+          "title": "01-vector-search",
+          "relevant": false,
+          "preview": "# 向量检索与 HNSW 向量检索把文本映射成稠密向量,再在高维空间里寻找最近的"
+        }
+      ],
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "gold_count": 0,
+      "gold_found": 0,
+      "refused": false,
+      "answer": "资料显示：混合检索同时使用关键词检索与向量检索，再把两路结果融合。\n资料还提到：BM25 是关键词检索的经典排序函数。\n此外，检索增强生成的核心思路是：先检索资料，再让模型基于资料作答。",
+      "model": "fake-deterministic-v1",
+      "prompt_version": "v1",
+      "citations": 3,
+      "verified": 3,
+      "evidence_grounded": 0,
+      "keyword_recall": null,
+      "latency_ms": 0
+    }
+  ],
+  "aggregate": {
+    "overall": {
+      "questions": 24,
+      "answerable": 19,
+      "recall@1": 0.8947368421052632,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.9473684210526315,
+      "citations": 72,
+      "citation_validity": 1.0,
+      "evidence_precision": 0.3055555555555556,
+      "keyword_recall": 0.23684210526315788,
+      "refusal_accuracy": 0.0
+    },
+    "by_type": {
+      "comparison": {
+        "questions": 6,
+        "answerable": 6,
+        "recall@1": 0.8333333333333334,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.9166666666666666,
+        "citations": 18,
+        "citation_validity": 1.0,
+        "evidence_precision": 0.3888888888888889,
+        "keyword_recall": 0.08333333333333333
+      },
+      "conflict": {
+        "questions": 3,
+        "answerable": 3,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "citations": 9,
+        "citation_validity": 1.0,
+        "evidence_precision": 0.5555555555555556,
+        "keyword_recall": 0.6666666666666666
+      },
+      "factual": {
+        "questions": 10,
+        "answerable": 10,
+        "recall@1": 0.9,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.95,
+        "citations": 30,
+        "citation_validity": 1.0,
+        "evidence_precision": 0.3333333333333333,
+        "keyword_recall": 0.2
+      },
+      "unanswerable": {
+        "questions": 5,
+        "answerable": 0,
+        "citations": 15,
+        "citation_validity": 1.0,
+        "evidence_precision": 0.0,
+        "keyword_recall": null,
+        "refusal_accuracy": 0.0
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{"id":"q01","type":"factual","question":"HNSW 的多层图结构是怎么组织的？","evidence":[{"doc":"01-vector-search","quote":"上层稀疏，用于快速跳转"}],"keywords":["上层","下层"]}
+{"id":"q02","type":"factual","question":"HNSW 的 M 参数控制什么？","evidence":[{"doc":"01-vector-search","quote":"M 控制每个节点的邻居数量"}],"keywords":["邻居"]}
+{"id":"q03","type":"factual","question":"BM25 的 k1 参数控制什么？","evidence":[{"doc":"02-bm25","quote":"词频饱和由参数 k1 控制"}],"keywords":["词频","饱和"]}
+{"id":"q04","type":"factual","question":"BM25 的 b 参数取 0 时是什么效果？","evidence":[{"doc":"02-bm25","quote":"b 取 0 时完全忽略长度"}],"keywords":["忽略长度"]}
+{"id":"q05","type":"factual","question":"为什么 BM25 处理中文需要先分词？","evidence":[{"doc":"02-bm25","quote":"BM25 对中文的直接问题是分词"}],"keywords":["分词"]}
+{"id":"q06","type":"factual","question":"怎么核验模型给出的引文是不是真的？","evidence":[{"doc":"03-rag-citations","quote":"检查这段引文是否真的是对应片段的连续子串"}],"keywords":["子串"]}
+{"id":"q07","type":"factual","question":"unicode61 分词器为什么不适合中文？","evidence":[{"doc":"04-sqlite-fts5","quote":"unicode61 会把一整段连续汉字当成一个 token"}],"keywords":["汉字","token"]}
+{"id":"q08","type":"factual","question":"Recall@k 衡量的是什么？","evidence":[{"doc":"05-eval-metrics","quote":"Recall@k 衡量前 k 个结果里是否召回了相关片段"}],"keywords":["召回"]}
+{"id":"q09","type":"factual","question":"MRR 是怎么定义的？","evidence":[{"doc":"05-eval-metrics","quote":"MRR 是第一个相关结果排名的倒数均值"}],"keywords":["排名","倒数"]}
+{"id":"q10","type":"factual","question":"RRF 的常数 k 通常取多少？","evidence":[{"doc":"06-hybrid-search","quote":"常数 k 通常取六十"}],"keywords":["六十"]}
+
+{"id":"q11","type":"comparison","question":"关键词检索和向量检索各自擅长什么？","evidence":[{"doc":"02-bm25","quote":"它的短板是不知道同义词"},{"doc":"01-vector-search","quote":"擅长召回字面不同但语义相近的段落"}],"keywords":["同义词","语义"]}
+{"id":"q12","type":"comparison","question":"分数加权和 RRF 两种融合方式有什么区别？","evidence":[{"doc":"06-hybrid-search","quote":"一种是分数加权，把两路分数归一化后相加"},{"doc":"06-hybrid-search","quote":"RRF 只看排名不看分数"}],"keywords":["归一化","排名"]}
+{"id":"q13","type":"comparison","question":"引用有效性和证据相关性有什么区别？","evidence":[{"doc":"03-rag-citations","quote":"引用有效性，即引文是否真的出现在原文里"},{"doc":"03-rag-citations","quote":"证据相关性，即被引用的片段是否真的能支撑结论"}],"keywords":["有效性","相关性"]}
+{"id":"q14","type":"comparison","question":"HNSW 的 M 和 efSearch 分别影响什么？","evidence":[{"doc":"01-vector-search","quote":"M 控制每个节点的邻居数量"},{"doc":"01-vector-search","quote":"查询时用 efSearch 控制精度与延迟的权衡"}],"keywords":["邻居","延迟"]}
+{"id":"q15","type":"comparison","question":"trigram 和预分词两种中文方案各有什么限制？","evidence":[{"doc":"04-sqlite-fts5","quote":"trigram 要求查询至少三个字符"},{"doc":"04-sqlite-fts5","quote":"分词器版本成为实验结果的一个变量"}],"keywords":["三个字符","版本"]}
+{"id":"q16","type":"comparison","question":"评估检索效果时为什么必须同时交代标注口径和语料规模？","evidence":[{"doc":"05-eval-metrics","quote":"标注粒度不同，数值就不可比"},{"doc":"05-eval-metrics","quote":"脱离语料规模的指标没有意义"}],"keywords":["标注","语料"]}
+
+{"id":"q17","type":"conflict","question":"HNSW 的召回率达到多少才算够用？","evidence":[{"doc":"01-vector-search","quote":"召回率百分之九十五往往已经够用"},{"doc":"06-hybrid-search","quote":"百分之九十九才算稳"}],"keywords":["九十五","九十九"]}
+{"id":"q18","type":"conflict","question":"技术文档场景下纯向量检索够不够用？","evidence":[{"doc":"01-vector-search","quote":"擅长召回字面不同但语义相近的段落"},{"doc":"06-hybrid-search","quote":"纯向量检索的效果经常明显低于混合检索"}],"keywords":["混合检索"]}
+{"id":"q19","type":"conflict","question":"语料很小的时候还需要混合检索吗？","evidence":[{"doc":"06-hybrid-search","quote":"单纯的关键词检索可能已经够用"},{"doc":"01-vector-search","quote":"它擅长召回字面不同但语义相近的段落"}],"keywords":["关键词检索"]}
+
+{"id":"q20","type":"unanswerable","question":"CUDA 的 warp 大小是多少？","evidence":[],"keywords":[]}
+{"id":"q21","type":"unanswerable","question":"Kafka 的 ISR 机制如何保证一致性？","evidence":[],"keywords":[]}
+{"id":"q22","type":"unanswerable","question":"Transformer 的注意力计算复杂度是多少？","evidence":[],"keywords":[]}
+{"id":"q23","type":"unanswerable","question":"Redis 的 RDB 和 AOF 有什么区别？","evidence":[],"keywords":[]}
+{"id":"q24","type":"unanswerable","question":"gRPC 的四种流模式分别是什么？","evidence":[],"keywords":[]}

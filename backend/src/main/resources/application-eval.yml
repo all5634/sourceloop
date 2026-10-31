@@ -1,0 +1,10 @@
+# 评估专用配置：独立数据库，避免个人资料库污染指标。
+#
+# 启动方式：
+#   java -jar target/sourceloop-backend-0.1.0.jar --spring.profiles.active=eval
+#   mvn spring-boot:run -Dspring-boot.run.profiles=eval
+#
+# 评估脚本会检查库里是否只有语料文档，混入其它资料就直接拒绝出数。
+spring:
+  datasource:
+    url: jdbc:sqlite:./data/eval.db?journal_mode=WAL&busy_timeout=5000&foreign_keys=true
