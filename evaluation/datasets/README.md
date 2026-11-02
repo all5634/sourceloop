@@ -4,6 +4,7 @@
 
 - `tech-zh-v2.jsonl`：当前使用的数据集（40 题）
 - `tech-zh-v1.jsonl`：早期版本（24 题 / 6 篇），保留用于对比
+- `tech-zh-paraphrase.jsonl`：19 道题的口语改写版，同一批证据、只换问法，用于实验 2
 
 题型分布：factual 21、comparison 10、conflict 4、unanswerable 5。
 

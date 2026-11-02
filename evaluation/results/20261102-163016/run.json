@@ -1,0 +1,887 @@
+{
+  "dataset": "tech-zh-paraphrase.jsonl",
+  "k": 5,
+  "retriever": "fts",
+  "model": "deepseek-chat",
+  "prompt_version": "n/a",
+  "chunk_target": 500,
+  "chunk_max": 900,
+  "temperature": 0.0,
+  "started_at": "2026-11-02T16:30:16+08:00",
+  "corpus": [
+    "01-vector-search",
+    "02-bm25",
+    "03-rag-citations",
+    "04-sqlite-fts5",
+    "05-eval-metrics",
+    "06-hybrid-search",
+    "07-rerank",
+    "08-chunking",
+    "09-prompt-engineering",
+    "10-hallucination",
+    "11-sqlite-wal",
+    "12-vector-index",
+    "13-chinese-segmentation",
+    "14-llm-judge",
+    "15-query-rewrite",
+    "16-llm-judge-pro"
+  ],
+  "warnings": [
+    "语料只有 16 篇，Recall 接近 1 是预期结果，不能外推到真实资料库；语料扩容后必须重跑基线，否则数字没有可比性。"
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "type": "factual",
+      "question": "HNSW 为什么查得快？它的图是怎么分层的？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "01-vector-search",
+          "relevant": true,
+          "preview": "# 向量检索与 HNSW 向量检索把文本映射成稠密向量,再在高维空间里寻找最近的"
+        },
+        {
+          "rank": 2,
+          "title": "12-vector-index",
+          "relevant": false,
+          "preview": "# 向量索引选型 常见的选择是 HNSW 与 IVF 两类。HNSW 用图结构做"
+        },
+        {
+          "rank": 3,
+          "title": "15-query-rewrite",
+          "relevant": false,
+          "preview": "# 查询改写 用户的提问往往不适合直接拿去检索。这个怎么配缺少主语,而检索需要具"
+        },
+        {
+          "rank": 4,
+          "title": "07-rerank",
+          "relevant": false,
+          "preview": "# 重排序 重排序是在粗排之后再精排一次。检索阶段为了快,通常用双塔模型或 BM"
+        },
+        {
+          "rank": 5,
+          "title": "02-bm25",
+          "relevant": false,
+          "preview": "# BM25 与关键词检索 BM25 是关键词检索的经典排序函数。它由词频、逆文"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 1,
+      "gold_found": 1
+    },
+    {
+      "id": "q02",
+      "type": "factual",
+      "question": "把 HNSW 的 M 调大会有什么后果？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "01-vector-search",
+          "relevant": true,
+          "preview": "# 向量检索与 HNSW 向量检索把文本映射成稠密向量,再在高维空间里寻找最近的"
+        },
+        {
+          "rank": 2,
+          "title": "12-vector-index",
+          "relevant": false,
+          "preview": "# 向量索引选型 常见的选择是 HNSW 与 IVF 两类。HNSW 用图结构做"
+        },
+        {
+          "rank": 3,
+          "title": "04-sqlite-fts5",
+          "relevant": false,
+          "preview": "# SQLite FTS5 与中文分词 SQLite 的 FTS5 提供倒排索引"
+        },
+        {
+          "rank": 4,
+          "title": "10-hallucination",
+          "relevant": false,
+          "preview": "# 幻觉 幻觉指模型生成了看似合理但缺乏依据的内容。在检索增强的场景里,最常见的"
+        },
+        {
+          "rank": 5,
+          "title": "15-query-rewrite",
+          "relevant": false,
+          "preview": "# 查询改写 用户的提问往往不适合直接拿去检索。这个怎么配缺少主语,而检索需要具"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 1,
+      "gold_found": 1
+    },
+    {
+      "id": "q03",
+      "type": "factual",
+      "question": "BM25 里那个 k1 到底是干嘛的？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "02-bm25",
+          "relevant": true,
+          "preview": "# BM25 与关键词检索 BM25 是关键词检索的经典排序函数。它由词频、逆文"
+        },
+        {
+          "rank": 2,
+          "title": "07-rerank",
+          "relevant": false,
+          "preview": "# 重排序 重排序是在粗排之后再精排一次。检索阶段为了快,通常用双塔模型或 BM"
+        },
+        {
+          "rank": 3,
+          "title": "06-hybrid-search",
+          "relevant": false,
+          "preview": "# 混合检索与 RRF 混合检索同时使用关键词检索与向量检索,再把两路结果融合。"
+        },
+        {
+          "rank": 4,
+          "title": "04-sqlite-fts5",
+          "relevant": false,
+          "preview": "# SQLite FTS5 与中文分词 SQLite 的 FTS5 提供倒排索引"
+        },
+        {
+          "rank": 5,
+          "title": "10-hallucination",
+          "relevant": false,
+          "preview": "# 幻觉 幻觉指模型生成了看似合理但缺乏依据的内容。在检索增强的场景里,最常见的"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 1,
+      "gold_found": 1
+    },
+    {
+      "id": "q04",
+      "type": "factual",
+      "question": "不想让文章长短影响打分，b 该设成多少？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "02-bm25",
+          "relevant": true,
+          "preview": "# BM25 与关键词检索 BM25 是关键词检索的经典排序函数。它由词频、逆文"
+        },
+        {
+          "rank": 2,
+          "title": "14-llm-judge",
+          "relevant": false,
+          "preview": "# 用模型做评判 让大模型给答案打分,看起来省事,实际上问题不少。同一个答案,换"
+        },
+        {
+          "rank": 3,
+          "title": "12-vector-index",
+          "relevant": false,
+          "preview": "# 向量索引选型 常见的选择是 HNSW 与 IVF 两类。HNSW 用图结构做"
+        },
+        {
+          "rank": 4,
+          "title": "03-rag-citations",
+          "relevant": false,
+          "preview": "# RAG 与引用核验 检索增强生成的核心思路是:先检索资料,再让模型基于资料作"
+        },
+        {
+          "rank": 5,
+          "title": "11-sqlite-wal",
+          "relevant": false,
+          "preview": "# SQLite 事务与 WAL SQLite 默认使用回滚日志,写操作会阻塞读"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 1,
+      "gold_found": 1
+    },
+    {
+      "id": "q05",
+      "type": "factual",
+      "question": "中文没空格，直接上 BM25 会出什么问题？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "02-bm25",
+          "relevant": true,
+          "preview": "# BM25 与关键词检索 BM25 是关键词检索的经典排序函数。它由词频、逆文"
+        },
+        {
+          "rank": 2,
+          "title": "04-sqlite-fts5",
+          "relevant": false,
+          "preview": "# SQLite FTS5 与中文分词 SQLite 的 FTS5 提供倒排索引"
+        },
+        {
+          "rank": 3,
+          "title": "13-chinese-segmentation",
+          "relevant": false,
+          "preview": "# 中文分词的难点 中文没有空格,切词本身就是一种歧义消解。南京市长江大桥这句话"
+        },
+        {
+          "rank": 4,
+          "title": "07-rerank",
+          "relevant": false,
+          "preview": "# 重排序 重排序是在粗排之后再精排一次。检索阶段为了快,通常用双塔模型或 BM"
+        },
+        {
+          "rank": 5,
+          "title": "08-chunking",
+          "relevant": false,
+          "preview": "# 分块策略 分块决定了检索的最小单位。块太大,一个片段里混着好几个主题,检索命"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 1,
+      "gold_found": 1
+    },
+    {
+      "id": "q06",
+      "type": "factual",
+      "question": "模型说的那句话是不是原文，怎么自动查？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "15-query-rewrite",
+          "relevant": false,
+          "preview": "# 查询改写 用户的提问往往不适合直接拿去检索。这个怎么配缺少主语,而检索需要具"
+        },
+        {
+          "rank": 2,
+          "title": "08-chunking",
+          "relevant": false,
+          "preview": "# 分块策略 分块决定了检索的最小单位。块太大,一个片段里混着好几个主题,检索命"
+        },
+        {
+          "rank": 3,
+          "title": "10-hallucination",
+          "relevant": false,
+          "preview": "# 幻觉 幻觉指模型生成了看似合理但缺乏依据的内容。在检索增强的场景里,最常见的"
+        },
+        {
+          "rank": 4,
+          "title": "03-rag-citations",
+          "relevant": true,
+          "preview": "# RAG 与引用核验 检索增强生成的核心思路是:先检索资料,再让模型基于资料作"
+        },
+        {
+          "rank": 5,
+          "title": "14-llm-judge",
+          "relevant": false,
+          "preview": "# 用模型做评判 让大模型给答案打分,看起来省事,实际上问题不少。同一个答案,换"
+        }
+      ],
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 1.0,
+      "rr": 0.25,
+      "gold_count": 1,
+      "gold_found": 1
+    },
+    {
+      "id": "q07",
+      "type": "factual",
+      "question": "SQLite 自带的分词器切中文是不是不行？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "04-sqlite-fts5",
+          "relevant": true,
+          "preview": "# SQLite FTS5 与中文分词 SQLite 的 FTS5 提供倒排索引"
+        },
+        {
+          "rank": 2,
+          "title": "13-chinese-segmentation",
+          "relevant": false,
+          "preview": "# 中文分词的难点 中文没有空格,切词本身就是一种歧义消解。南京市长江大桥这句话"
+        },
+        {
+          "rank": 3,
+          "title": "08-chunking",
+          "relevant": false,
+          "preview": "# 分块策略 分块决定了检索的最小单位。块太大,一个片段里混着好几个主题,检索命"
+        },
+        {
+          "rank": 4,
+          "title": "11-sqlite-wal",
+          "relevant": false,
+          "preview": "# SQLite 事务与 WAL SQLite 默认使用回滚日志,写操作会阻塞读"
+        },
+        {
+          "rank": 5,
+          "title": "02-bm25",
+          "relevant": false,
+          "preview": "# BM25 与关键词检索 BM25 是关键词检索的经典排序函数。它由词频、逆文"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 1,
+      "gold_found": 1
+    },
+    {
+      "id": "q08",
+      "type": "factual",
+      "question": "看前几条里有没有正确答案，这种指标叫啥？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "16-llm-judge-pro",
+          "relevant": false,
+          "preview": "# 模型评判的可行性 与「模型评判不可靠」的常见观点相反,在固定评判模型、固定提"
+        },
+        {
+          "rank": 2,
+          "title": "05-eval-metrics",
+          "relevant": true,
+          "preview": "# 检索评估指标 Recall@k 衡量前 k 个结果里是否召回了相关片段。它只"
+        },
+        {
+          "rank": 3,
+          "title": "03-rag-citations",
+          "relevant": false,
+          "preview": "# RAG 与引用核验 检索增强生成的核心思路是:先检索资料,再让模型基于资料作"
+        },
+        {
+          "rank": 4,
+          "title": "14-llm-judge",
+          "relevant": false,
+          "preview": "# 用模型做评判 让大模型给答案打分,看起来省事,实际上问题不少。同一个答案,换"
+        },
+        {
+          "rank": 5,
+          "title": "10-hallucination",
+          "relevant": false,
+          "preview": "# 幻觉 幻觉指模型生成了看似合理但缺乏依据的内容。在检索增强的场景里,最常见的"
+        }
+      ],
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 0.5,
+      "gold_count": 1,
+      "gold_found": 1
+    },
+    {
+      "id": "q09",
+      "type": "factual",
+      "question": "只关心第一条对的排多高，这个数怎么算？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "15-query-rewrite",
+          "relevant": false,
+          "preview": "# 查询改写 用户的提问往往不适合直接拿去检索。这个怎么配缺少主语,而检索需要具"
+        },
+        {
+          "rank": 2,
+          "title": "05-eval-metrics",
+          "relevant": true,
+          "preview": "# 检索评估指标 Recall@k 衡量前 k 个结果里是否召回了相关片段。它只"
+        },
+        {
+          "rank": 3,
+          "title": "06-hybrid-search",
+          "relevant": false,
+          "preview": "# 混合检索与 RRF 混合检索同时使用关键词检索与向量检索,再把两路结果融合。"
+        },
+        {
+          "rank": 4,
+          "title": "04-sqlite-fts5",
+          "relevant": false,
+          "preview": "# SQLite FTS5 与中文分词 SQLite 的 FTS5 提供倒排索引"
+        },
+        {
+          "rank": 5,
+          "title": "03-rag-citations",
+          "relevant": false,
+          "preview": "# RAG 与引用核验 检索增强生成的核心思路是:先检索资料,再让模型基于资料作"
+        }
+      ],
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 0.5,
+      "gold_count": 1,
+      "gold_found": 1
+    },
+    {
+      "id": "q10",
+      "type": "factual",
+      "question": "排名融合里那个平滑项一般设成几？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "06-hybrid-search",
+          "relevant": true,
+          "preview": "# 混合检索与 RRF 混合检索同时使用关键词检索与向量检索,再把两路结果融合。"
+        },
+        {
+          "rank": 2,
+          "title": "05-eval-metrics",
+          "relevant": false,
+          "preview": "# 检索评估指标 Recall@k 衡量前 k 个结果里是否召回了相关片段。它只"
+        },
+        {
+          "rank": 3,
+          "title": "10-hallucination",
+          "relevant": false,
+          "preview": "# 幻觉 幻觉指模型生成了看似合理但缺乏依据的内容。在检索增强的场景里,最常见的"
+        },
+        {
+          "rank": 4,
+          "title": "04-sqlite-fts5",
+          "relevant": false,
+          "preview": "# SQLite FTS5 与中文分词 SQLite 的 FTS5 提供倒排索引"
+        },
+        {
+          "rank": 5,
+          "title": "11-sqlite-wal",
+          "relevant": false,
+          "preview": "# SQLite 事务与 WAL SQLite 默认使用回滚日志,写操作会阻塞读"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 1,
+      "gold_found": 1
+    },
+    {
+      "id": "q11",
+      "type": "comparison",
+      "question": "什么时候该用关键词，什么时候该转向量？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "12-vector-index",
+          "relevant": false,
+          "preview": "# 向量索引选型 常见的选择是 HNSW 与 IVF 两类。HNSW 用图结构做"
+        },
+        {
+          "rank": 2,
+          "title": "06-hybrid-search",
+          "relevant": false,
+          "preview": "# 混合检索与 RRF 混合检索同时使用关键词检索与向量检索,再把两路结果融合。"
+        },
+        {
+          "rank": 3,
+          "title": "02-bm25",
+          "relevant": true,
+          "preview": "# BM25 与关键词检索 BM25 是关键词检索的经典排序函数。它由词频、逆文"
+        },
+        {
+          "rank": 4,
+          "title": "01-vector-search",
+          "relevant": true,
+          "preview": "# 向量检索与 HNSW 向量检索把文本映射成稠密向量,再在高维空间里寻找最近的"
+        },
+        {
+          "rank": 5,
+          "title": "04-sqlite-fts5",
+          "relevant": false,
+          "preview": "# SQLite FTS5 与中文分词 SQLite 的 FTS5 提供倒排索引"
+        }
+      ],
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 0.3333333333333333,
+      "gold_count": 2,
+      "gold_found": 2
+    },
+    {
+      "id": "q12",
+      "type": "comparison",
+      "question": "把两路结果合并的两种做法，哪种不用管分数范围？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "06-hybrid-search",
+          "relevant": true,
+          "preview": "# 混合检索与 RRF 混合检索同时使用关键词检索与向量检索,再把两路结果融合。"
+        },
+        {
+          "rank": 2,
+          "title": "08-chunking",
+          "relevant": false,
+          "preview": "# 分块策略 分块决定了检索的最小单位。块太大,一个片段里混着好几个主题,检索命"
+        },
+        {
+          "rank": 3,
+          "title": "14-llm-judge",
+          "relevant": false,
+          "preview": "# 用模型做评判 让大模型给答案打分,看起来省事,实际上问题不少。同一个答案,换"
+        },
+        {
+          "rank": 4,
+          "title": "13-chinese-segmentation",
+          "relevant": false,
+          "preview": "# 中文分词的难点 中文没有空格,切词本身就是一种歧义消解。南京市长江大桥这句话"
+        },
+        {
+          "rank": 5,
+          "title": "10-hallucination",
+          "relevant": false,
+          "preview": "# 幻觉 幻觉指模型生成了看似合理但缺乏依据的内容。在检索增强的场景里,最常见的"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 2,
+      "gold_found": 2
+    },
+    {
+      "id": "q13",
+      "type": "comparison",
+      "question": "引文真不真，和它能不能支撑结论，是一回事吗？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "03-rag-citations",
+          "relevant": true,
+          "preview": "# RAG 与引用核验 检索增强生成的核心思路是:先检索资料,再让模型基于资料作"
+        },
+        {
+          "rank": 2,
+          "title": "10-hallucination",
+          "relevant": false,
+          "preview": "# 幻觉 幻觉指模型生成了看似合理但缺乏依据的内容。在检索增强的场景里,最常见的"
+        },
+        {
+          "rank": 3,
+          "title": "14-llm-judge",
+          "relevant": false,
+          "preview": "# 用模型做评判 让大模型给答案打分,看起来省事,实际上问题不少。同一个答案,换"
+        },
+        {
+          "rank": 4,
+          "title": "16-llm-judge-pro",
+          "relevant": false,
+          "preview": "# 模型评判的可行性 与「模型评判不可靠」的常见观点相反,在固定评判模型、固定提"
+        },
+        {
+          "rank": 5,
+          "title": "11-sqlite-wal",
+          "relevant": false,
+          "preview": "# SQLite 事务与 WAL SQLite 默认使用回滚日志,写操作会阻塞读"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 2,
+      "gold_found": 2
+    },
+    {
+      "id": "q14",
+      "type": "comparison",
+      "question": "建图和查询阶段分别该调哪些旋钮？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "15-query-rewrite",
+          "relevant": false,
+          "preview": "# 查询改写 用户的提问往往不适合直接拿去检索。这个怎么配缺少主语,而检索需要具"
+        },
+        {
+          "rank": 2,
+          "title": "07-rerank",
+          "relevant": false,
+          "preview": "# 重排序 重排序是在粗排之后再精排一次。检索阶段为了快,通常用双塔模型或 BM"
+        },
+        {
+          "rank": 3,
+          "title": "01-vector-search",
+          "relevant": true,
+          "preview": "# 向量检索与 HNSW 向量检索把文本映射成稠密向量,再在高维空间里寻找最近的"
+        },
+        {
+          "rank": 4,
+          "title": "04-sqlite-fts5",
+          "relevant": false,
+          "preview": "# SQLite FTS5 与中文分词 SQLite 的 FTS5 提供倒排索引"
+        },
+        {
+          "rank": 5,
+          "title": "08-chunking",
+          "relevant": false,
+          "preview": "# 分块策略 分块决定了检索的最小单位。块太大,一个片段里混着好几个主题,检索命"
+        }
+      ],
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 0.3333333333333333,
+      "gold_count": 2,
+      "gold_found": 2
+    },
+    {
+      "id": "q15",
+      "type": "comparison",
+      "question": "SQLite 做中文检索，两条路线各自的坑是什么？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "04-sqlite-fts5",
+          "relevant": true,
+          "preview": "# SQLite FTS5 与中文分词 SQLite 的 FTS5 提供倒排索引"
+        },
+        {
+          "rank": 2,
+          "title": "11-sqlite-wal",
+          "relevant": false,
+          "preview": "# SQLite 事务与 WAL SQLite 默认使用回滚日志,写操作会阻塞读"
+        },
+        {
+          "rank": 3,
+          "title": "13-chinese-segmentation",
+          "relevant": false,
+          "preview": "# 中文分词的难点 中文没有空格,切词本身就是一种歧义消解。南京市长江大桥这句话"
+        },
+        {
+          "rank": 4,
+          "title": "02-bm25",
+          "relevant": false,
+          "preview": "# BM25 与关键词检索 BM25 是关键词检索的经典排序函数。它由词频、逆文"
+        },
+        {
+          "rank": 5,
+          "title": "08-chunking",
+          "relevant": false,
+          "preview": "# 分块策略 分块决定了检索的最小单位。块太大,一个片段里混着好几个主题,检索命"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 2,
+      "gold_found": 2
+    },
+    {
+      "id": "q16",
+      "type": "comparison",
+      "question": "为什么两个团队报的召回率不能直接比？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "04-sqlite-fts5",
+          "relevant": false,
+          "preview": "# SQLite FTS5 与中文分词 SQLite 的 FTS5 提供倒排索引"
+        },
+        {
+          "rank": 2,
+          "title": "16-llm-judge-pro",
+          "relevant": false,
+          "preview": "# 模型评判的可行性 与「模型评判不可靠」的常见观点相反,在固定评判模型、固定提"
+        },
+        {
+          "rank": 3,
+          "title": "03-rag-citations",
+          "relevant": false,
+          "preview": "# RAG 与引用核验 检索增强生成的核心思路是:先检索资料,再让模型基于资料作"
+        },
+        {
+          "rank": 4,
+          "title": "10-hallucination",
+          "relevant": false,
+          "preview": "# 幻觉 幻觉指模型生成了看似合理但缺乏依据的内容。在检索增强的场景里,最常见的"
+        },
+        {
+          "rank": 5,
+          "title": "05-eval-metrics",
+          "relevant": true,
+          "preview": "# 检索评估指标 Recall@k 衡量前 k 个结果里是否召回了相关片段。它只"
+        }
+      ],
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 1.0,
+      "rr": 0.2,
+      "gold_count": 2,
+      "gold_found": 2
+    },
+    {
+      "id": "q17",
+      "type": "conflict",
+      "question": "生产环境里 HNSW 得做到多准才敢上线？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "06-hybrid-search",
+          "relevant": true,
+          "preview": "# 混合检索与 RRF 混合检索同时使用关键词检索与向量检索,再把两路结果融合。"
+        },
+        {
+          "rank": 2,
+          "title": "12-vector-index",
+          "relevant": false,
+          "preview": "# 向量索引选型 常见的选择是 HNSW 与 IVF 两类。HNSW 用图结构做"
+        },
+        {
+          "rank": 3,
+          "title": "01-vector-search",
+          "relevant": true,
+          "preview": "# 向量检索与 HNSW 向量检索把文本映射成稠密向量,再在高维空间里寻找最近的"
+        },
+        {
+          "rank": 4,
+          "title": "14-llm-judge",
+          "relevant": false,
+          "preview": "# 用模型做评判 让大模型给答案打分,看起来省事,实际上问题不少。同一个答案,换"
+        },
+        {
+          "rank": 5,
+          "title": "05-eval-metrics",
+          "relevant": false,
+          "preview": "# 检索评估指标 Recall@k 衡量前 k 个结果里是否召回了相关片段。它只"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 2,
+      "gold_found": 2
+    },
+    {
+      "id": "q18",
+      "type": "conflict",
+      "question": "只上向量、不要关键词，够不够用？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "06-hybrid-search",
+          "relevant": true,
+          "preview": "# 混合检索与 RRF 混合检索同时使用关键词检索与向量检索,再把两路结果融合。"
+        },
+        {
+          "rank": 2,
+          "title": "01-vector-search",
+          "relevant": true,
+          "preview": "# 向量检索与 HNSW 向量检索把文本映射成稠密向量,再在高维空间里寻找最近的"
+        },
+        {
+          "rank": 3,
+          "title": "08-chunking",
+          "relevant": false,
+          "preview": "# 分块策略 分块决定了检索的最小单位。块太大,一个片段里混着好几个主题,检索命"
+        },
+        {
+          "rank": 4,
+          "title": "12-vector-index",
+          "relevant": false,
+          "preview": "# 向量索引选型 常见的选择是 HNSW 与 IVF 两类。HNSW 用图结构做"
+        },
+        {
+          "rank": 5,
+          "title": "07-rerank",
+          "relevant": false,
+          "preview": "# 重排序 重排序是在粗排之后再精排一次。检索阶段为了快,通常用双塔模型或 BM"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 2,
+      "gold_found": 2
+    },
+    {
+      "id": "q19",
+      "type": "conflict",
+      "question": "资料只有几百篇，还有必要搞两路检索吗？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "09-prompt-engineering",
+          "relevant": false,
+          "preview": "# 提示词与结构化输出 让模型输出结构化数据,比让它自由作答更容易校验。常见做法"
+        },
+        {
+          "rank": 2,
+          "title": "06-hybrid-search",
+          "relevant": true,
+          "preview": "# 混合检索与 RRF 混合检索同时使用关键词检索与向量检索,再把两路结果融合。"
+        },
+        {
+          "rank": 3,
+          "title": "03-rag-citations",
+          "relevant": false,
+          "preview": "# RAG 与引用核验 检索增强生成的核心思路是:先检索资料,再让模型基于资料作"
+        },
+        {
+          "rank": 4,
+          "title": "05-eval-metrics",
+          "relevant": false,
+          "preview": "# 检索评估指标 Recall@k 衡量前 k 个结果里是否召回了相关片段。它只"
+        },
+        {
+          "rank": 5,
+          "title": "13-chinese-segmentation",
+          "relevant": false,
+          "preview": "# 中文分词的难点 中文没有空格,切词本身就是一种歧义消解。南京市长江大桥这句话"
+        }
+      ],
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 0.5,
+      "gold_count": 2,
+      "gold_found": 1
+    }
+  ],
+  "aggregate": {
+    "overall": {
+      "questions": 19,
+      "answerable": 19,
+      "recall@1": 0.631578947368421,
+      "recall@3": 0.8947368421052632,
+      "recall@5": 1.0,
+      "mrr": 0.7692982456140351
+    },
+    "by_type": {
+      "comparison": {
+        "questions": 6,
+        "answerable": 6,
+        "recall@1": 0.5,
+        "recall@3": 0.8333333333333334,
+        "recall@5": 1.0,
+        "mrr": 0.6444444444444445
+      },
+      "conflict": {
+        "questions": 3,
+        "answerable": 3,
+        "recall@1": 0.6666666666666666,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.8333333333333334
+      },
+      "factual": {
+        "questions": 10,
+        "answerable": 10,
+        "recall@1": 0.7,
+        "recall@3": 0.9,
+        "recall@5": 1.0,
+        "mrr": 0.825
+      }
+    }
+  }
+}
