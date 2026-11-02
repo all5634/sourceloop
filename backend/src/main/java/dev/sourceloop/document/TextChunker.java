@@ -3,6 +3,7 @@ package dev.sourceloop.document;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 /**
@@ -10,21 +11,42 @@ import org.springframework.stereotype.Component;
  *
  * 两条硬约束：
  * 1. 片段必须是原文的精确子串 —— 否则引用无法定位、高亮会错位；
- * 2. 片段之间不重叠、按顺序覆盖，长度落在 [TARGET, MAX] 附近。
+ * 2. 片段之间不重叠、按顺序覆盖，长度落在 [target, max] 附近。
  *
  * 切分策略：先按空行分段，超长段落再按句末标点切句，最后贪心合并到目标长度。
  * 不做固定窗口滑动，因为那会把句子拦腰截断，引用读起来会很别扭。
+ *
+ * target / max 可配置（sourceloop.chunking.*）：块多大合适本身就是要做的对照实验，
+ * 参数写死在代码里，实验就得改代码重编译，两次运行也没法放进同一份产物对比。
  */
 @Component
 public class TextChunker {
 
-    /** 到目标长度就可以收尾，避免大量碎块。 */
-    public static final int TARGET = 500;
-
-    /** 硬上限：再长就超出「一段可引用的证据」的合理范围。 */
-    public static final int MAX = 900;
+    public static final int DEFAULT_TARGET = 500;
+    public static final int DEFAULT_MAX = 900;
 
     private static final String SENTENCE_END = "。！？；!?;\n";
+
+    private final int target;
+    private final int max;
+
+    public TextChunker(
+            @Value("${sourceloop.chunking.target-size:500}") int target,
+            @Value("${sourceloop.chunking.max-size:900}") int max) {
+        if (target < 1 || max < target) {
+            throw new IllegalArgumentException("切分参数不合法：target=" + target + ", max=" + max);
+        }
+        this.target = target;
+        this.max = max;
+    }
+
+    public int targetSize() {
+        return target;
+    }
+
+    public int maxSize() {
+        return max;
+    }
 
     public List<ChunkDraft> split(String content) {
         if (content == null || content.isBlank()) {
@@ -42,8 +64,8 @@ public class TextChunker {
 
         for (int i = 1; i < segments.size(); i++) {
             Segment segment = segments.get(i);
-            boolean exceedsMax = segment.end() - chunkStart > MAX;
-            boolean reachedTarget = chunkEnd - chunkStart >= TARGET;
+            boolean exceedsMax = segment.end() - chunkStart > max;
+            boolean reachedTarget = chunkEnd - chunkStart >= target;
 
             if (exceedsMax || reachedTarget) {
                 chunks.add(draft(content, chunkStart, chunkEnd, chunks.size()));
@@ -73,7 +95,7 @@ public class TextChunker {
             int end = trimEnd(content, start, paragraphEnd);
 
             if (start < end) {
-                if (end - start <= MAX) {
+                if (end - start <= max) {
                     segments.add(new Segment(start, end));
                 } else {
                     segments.addAll(splitLongParagraph(content, start, end));
@@ -85,7 +107,7 @@ public class TextChunker {
         return segments;
     }
 
-    /** 超长段落：先切句，再把句子合并到不超过 MAX。 */
+    /** 超长段落：先切句，再把句子合并到不超过 max。 */
     private List<Segment> splitLongParagraph(String content, int start, int end) {
         List<Segment> sentences = new ArrayList<>();
         int sentenceStart = start;
@@ -116,8 +138,8 @@ public class TextChunker {
         List<Segment> pieces = new ArrayList<>();
         for (Segment sentence : sentences) {
             int cursor = sentence.start();
-            while (sentence.end() - cursor > MAX) {
-                int cut = cursor + MAX;
+            while (sentence.end() - cursor > max) {
+                int cut = cursor + max;
                 if (cut < content.length() && Character.isLowSurrogate(content.charAt(cut))) {
                     cut++;
                 }
@@ -135,7 +157,7 @@ public class TextChunker {
 
         for (int i = 1; i < pieces.size(); i++) {
             Segment piece = pieces.get(i);
-            if (piece.end() - mergeStart > MAX) {
+            if (piece.end() - mergeStart > max) {
                 merged.add(new Segment(mergeStart, mergeEnd));
                 mergeStart = piece.start();
                 mergeEnd = piece.end();

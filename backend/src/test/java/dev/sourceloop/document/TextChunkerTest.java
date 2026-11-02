@@ -9,7 +9,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 class TextChunkerTest {
 
-    private final TextChunker chunker = new TextChunker();
+    private final TextChunker chunker =
+            new TextChunker(TextChunker.DEFAULT_TARGET, TextChunker.DEFAULT_MAX);
 
     @Test
     void everyChunkIsAnExactSubstringOfTheSource() {
@@ -61,7 +62,7 @@ class TextChunkerTest {
 
         assertThat(chunks).isNotEmpty();
         assertThat(chunks).allSatisfy(chunk ->
-                assertThat(chunk.content().length()).isLessThanOrEqualTo(TextChunker.MAX));
+                assertThat(chunk.content().length()).isLessThanOrEqualTo(TextChunker.DEFAULT_MAX));
     }
 
     @Test

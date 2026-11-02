@@ -34,7 +34,7 @@ from metrics import (
 )
 
 ROOT = Path(__file__).resolve().parent
-DEFAULT_DATASET = ROOT / "datasets" / "tech-zh-v1.jsonl"
+DEFAULT_DATASET = ROOT / "datasets" / "tech-zh-v2.jsonl"
 DEFAULT_CORPUS = ROOT / "datasets" / "corpus"
 
 
@@ -80,6 +80,17 @@ def seed_corpus(api: str, corpus_dir: Path) -> list[str]:
         seeded.append(path.stem)
 
     return seeded
+
+
+def reset_documents(api: str) -> int:
+    """清空资料库。改切分参数后必须调用 —— 内容哈希没变，不删就不会重建索引。"""
+    _, page = http_json("GET", f"{api}/api/documents?limit=100")
+    deleted = 0
+    for item in page.get("items", []):
+        status, _ = http_json("DELETE", f"{api}/api/documents/{item['id']}")
+        if status == 204:
+            deleted += 1
+    return deleted
 
 
 def ensure_corpus_only(api: str, titles: set[str]) -> None:
@@ -287,11 +298,16 @@ def main() -> int:
     parser.add_argument("--corpus", default=str(DEFAULT_CORPUS))
     parser.add_argument("--k", type=int, default=5)
     parser.add_argument("--no-seed", action="store_true", help="不写入语料，直接用库里已有的")
+    parser.add_argument("--reset", action="store_true", help="先清空资料库再写入（改切分参数后必用）")
     parser.add_argument("--no-chat", action="store_true", help="只测检索，不调用问答")
     parser.add_argument("--allow-extra-docs", action="store_true", help="允许库里存在语料之外的资料（指标会被污染）")
     args = parser.parse_args()
 
     corpus_dir = Path(args.corpus)
+    if args.reset:
+        removed = reset_documents(args.api)
+        print(f"已清空资料库：{removed} 篇")
+
     if not args.no_seed:
         seeded = seed_corpus(args.api, corpus_dir)
         print(f"语料已就绪：{len(seeded)} 篇")

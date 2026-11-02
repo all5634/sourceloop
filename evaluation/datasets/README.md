@@ -1,6 +1,11 @@
-# 数据集 tech-zh-v1
+# 数据集 tech-zh-v2
 
-24 道题，6 篇中文技术语料，用来测「检索是否真的找到了证据」。
+40 道题，16 篇中文技术语料，用来测「检索是否真的找到了证据」。
+
+- `tech-zh-v2.jsonl`：当前使用的数据集（40 题）
+- `tech-zh-v1.jsonl`：早期版本（24 题 / 6 篇），保留用于对比
+
+题型分布：factual 21、comparison 10、conflict 4、unanswerable 5。
 
 ## 为什么用仓库内语料
 
