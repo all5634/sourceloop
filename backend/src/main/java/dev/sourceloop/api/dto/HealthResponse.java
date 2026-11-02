@@ -1,8 +1,8 @@
 package dev.sourceloop.api.dto;
 
 /**
- * model / chunkTarget / chunkMax 一起暴露，是为了让评估脚本能自动记录本次运行的配置。
- * 配置靠人记在文档里，迟早会对不上；从接口读出来写进 run.json 才靠得住。
+ * 这几个字段是给评估脚本用的：把「本次运行用了什么模型、什么切分、什么温度」写在接口里，
+ * run.json 就能自己记录配置。靠人手动写进报告，迟早会漏。
  */
 public record HealthResponse(
         String status,
@@ -10,5 +10,6 @@ public record HealthResponse(
         String version,
         String model,
         int chunkTarget,
-        int chunkMax) {
+        int chunkMax,
+        double temperature) {
 }

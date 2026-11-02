@@ -241,6 +241,8 @@ def render_report(run: dict) -> str:
         f"- 数据集：`{run['dataset']}`（{len(run['questions'])} 题）",
         f"- 语料：{len(run['corpus'])} 篇",
         f"- 检索器：`{run['retriever']}`，k = {run['k']}",
+        f"- 切分：target {run.get('chunk_target')} / max {run.get('chunk_max')}",
+        f"- 温度：{run.get('temperature')}",
         f"- 模型：`{run['model']}`，提示词版本 `{run['prompt_version']}`",
         f"- 时间：{run['started_at']}",
     ]
@@ -304,6 +306,12 @@ def main() -> int:
     args = parser.parse_args()
 
     corpus_dir = Path(args.corpus)
+    _, health = http_json("GET", f"{args.api}/api/health")
+    chunk_target = health.get("chunkTarget")
+    chunk_max = health.get("chunkMax")
+    temperature = health.get("temperature")
+    print(f"后端配置：model={health.get('model')} chunk={chunk_target}/{chunk_max} temp={temperature}")
+
     if args.reset:
         removed = reset_documents(args.api)
         print(f"已清空资料库：{removed} 篇")
@@ -334,7 +342,7 @@ def main() -> int:
 
     with_chat = not args.no_chat
     sample = next((record for record in records if record.get("model")), {})
-    model = sample.get("model", "n/a")
+    model = health.get("model") or sample.get("model", "n/a")
     prompt_version = sample.get("prompt_version", "n/a")
 
     warnings = []
@@ -357,6 +365,9 @@ def main() -> int:
         "retriever": "fts",
         "model": model,
         "prompt_version": prompt_version,
+        "chunk_target": chunk_target,
+        "chunk_max": chunk_max,
+        "temperature": temperature,
         "started_at": started_at,
         "corpus": sorted(corpus.keys()),
         "warnings": warnings,

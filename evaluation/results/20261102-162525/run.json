@@ -1,0 +1,2176 @@
+{
+  "dataset": "tech-zh-v2.jsonl",
+  "k": 5,
+  "retriever": "fts",
+  "model": "deepseek-chat",
+  "prompt_version": "v1",
+  "chunk_target": 150,
+  "chunk_max": 400,
+  "temperature": 0.0,
+  "started_at": "2026-11-02T16:25:25+08:00",
+  "corpus": [
+    "01-vector-search",
+    "02-bm25",
+    "03-rag-citations",
+    "04-sqlite-fts5",
+    "05-eval-metrics",
+    "06-hybrid-search",
+    "07-rerank",
+    "08-chunking",
+    "09-prompt-engineering",
+    "10-hallucination",
+    "11-sqlite-wal",
+    "12-vector-index",
+    "13-chinese-segmentation",
+    "14-llm-judge",
+    "15-query-rewrite",
+    "16-llm-judge-pro"
+  ],
+  "warnings": [
+    "语料只有 16 篇，Recall 接近 1 是预期结果，不能外推到真实资料库；语料扩容后必须重跑基线，否则数字没有可比性。"
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "type": "factual",
+      "question": "HNSW 的多层图结构是怎么组织的？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "01-vector-search",
+          "relevant": true,
+          "preview": "# 向量检索与 HNSW 向量检索把文本映射成稠密向量,再在高维空间里寻找最近的"
+        },
+        {
+          "rank": 2,
+          "title": "12-vector-index",
+          "relevant": false,
+          "preview": "# 向量索引选型 常见的选择是 HNSW 与 IVF 两类。HNSW 用图结构做"
+        },
+        {
+          "rank": 3,
+          "title": "01-vector-search",
+          "relevant": false,
+          "preview": "HNSW 的代价主要在构建端。插入一个新向量需要维护它在多层中的邻居关系,构建时"
+        },
+        {
+          "rank": 4,
+          "title": "15-query-rewrite",
+          "relevant": false,
+          "preview": "# 查询改写 用户的提问往往不适合直接拿去检索。这个怎么配缺少主语,而检索需要具"
+        },
+        {
+          "rank": 5,
+          "title": "09-prompt-engineering",
+          "relevant": false,
+          "preview": "# 提示词与结构化输出 让模型输出结构化数据,比让它自由作答更容易校验。常见做法"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 1,
+      "gold_found": 1,
+      "refused": false,
+      "answer": "HNSW 把向量组织成多层图，上层稀疏用于快速跳转，下层稠密用于精细搜索。\n查询从最高层进入，逐层下降，每一层只在局部做贪心搜索。\n插入新向量需要维护它在多层中的邻居关系，因此构建时间随数据量增长明显快于线性。\nM 控制每个节点的邻居数量，efConstruction 控制建图时的候选队列长度。",
+      "model": "deepseek-chat",
+      "prompt_version": "v1",
+      "citations": 4,
+      "verified": 4,
+      "evidence_grounded": 2,
+      "keyword_recall": 1.0,
+      "latency_ms": 2129
+    },
+    {
+      "id": "q02",
+      "type": "factual",
+      "question": "HNSW 的 M 参数控制什么？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "01-vector-search",
+          "relevant": true,
+          "preview": "HNSW 的代价主要在构建端。插入一个新向量需要维护它在多层中的邻居关系,构建时"
+        },
+        {
+          "rank": 2,
+          "title": "02-bm25",
+          "relevant": false,
+          "preview": "# BM25 与关键词检索 BM25 是关键词检索的经典排序函数。它由词频、逆文"
+        },
+        {
+          "rank": 3,
+          "title": "02-bm25",
+          "relevant": false,
+          "preview": "文档长度归一化由参数 b 控制。b 取 0 时完全忽略长度,取 1 时完全按长度"
+        },
+        {
+          "rank": 4,
+          "title": "12-vector-index",
+          "relevant": false,
+          "preview": "向量库的一个隐性成本是更新。HNSW 对删除不友好,频繁更新会留下大量墓碑节点,"
+        },
+        {
+          "rank": 5,
+          "title": "12-vector-index",
+          "relevant": false,
+          "preview": "# 向量索引选型 常见的选择是 HNSW 与 IVF 两类。HNSW 用图结构做"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 1,
+      "gold_found": 1,
+      "refused": false,
+      "answer": "HNSW 的 M 参数控制每个节点的邻居数量。\n增大 M 会提高召回率，同时让内存占用和构建时间一起上升。",
+      "model": "deepseek-chat",
+      "prompt_version": "v1",
+      "citations": 2,
+      "verified": 2,
+      "evidence_grounded": 2,
+      "keyword_recall": 1.0,
+      "latency_ms": 735
+    },
+    {
+      "id": "q03",
+      "type": "factual",
+      "question": "BM25 的 k1 参数控制什么？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "02-bm25",
+          "relevant": true,
+          "preview": "# BM25 与关键词检索 BM25 是关键词检索的经典排序函数。它由词频、逆文"
+        },
+        {
+          "rank": 2,
+          "title": "02-bm25",
+          "relevant": false,
+          "preview": "文档长度归一化由参数 b 控制。b 取 0 时完全忽略长度,取 1 时完全按长度"
+        },
+        {
+          "rank": 3,
+          "title": "01-vector-search",
+          "relevant": false,
+          "preview": "HNSW 的代价主要在构建端。插入一个新向量需要维护它在多层中的邻居关系,构建时"
+        },
+        {
+          "rank": 4,
+          "title": "07-rerank",
+          "relevant": false,
+          "preview": "# 重排序 重排序是在粗排之后再精排一次。检索阶段为了快,通常用双塔模型或 BM"
+        },
+        {
+          "rank": 5,
+          "title": "04-sqlite-fts5",
+          "relevant": false,
+          "preview": "# SQLite FTS5 与中文分词 SQLite 的 FTS5 提供倒排索引"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 1,
+      "gold_found": 1,
+      "refused": false,
+      "answer": "BM25 的 k1 参数控制词频饱和。\nk1 通常取 1.2 到 2.0 之间。",
+      "model": "deepseek-chat",
+      "prompt_version": "v1",
+      "citations": 2,
+      "verified": 2,
+      "evidence_grounded": 2,
+      "keyword_recall": 1.0,
+      "latency_ms": 904
+    },
+    {
+      "id": "q04",
+      "type": "factual",
+      "question": "BM25 的 b 参数取 0 时是什么效果？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "02-bm25",
+          "relevant": true,
+          "preview": "文档长度归一化由参数 b 控制。b 取 0 时完全忽略长度,取 1 时完全按长度"
+        },
+        {
+          "rank": 2,
+          "title": "02-bm25",
+          "relevant": false,
+          "preview": "# BM25 与关键词检索 BM25 是关键词检索的经典排序函数。它由词频、逆文"
+        },
+        {
+          "rank": 3,
+          "title": "06-hybrid-search",
+          "relevant": false,
+          "preview": "RRF 只看排名不看分数。每个文档的得分是各路排名倒数之和,常数 k 通常取六十"
+        },
+        {
+          "rank": 4,
+          "title": "01-vector-search",
+          "relevant": false,
+          "preview": "度量 HNSW 效果时,通常用召回率对比暴力检索的结果。在千万级数据上,召回率百"
+        },
+        {
+          "rank": 5,
+          "title": "15-query-rewrite",
+          "relevant": false,
+          "preview": "多查询扩展能提高召回,代价是延迟成倍增加,并且可能引入语义漂移:改写后的查询偏离"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 1,
+      "gold_found": 1,
+      "refused": false,
+      "answer": "BM25 的 b 参数取 0 时完全忽略文档长度，不做长度归一化。",
+      "model": "deepseek-chat",
+      "prompt_version": "v1",
+      "citations": 1,
+      "verified": 1,
+      "evidence_grounded": 1,
+      "keyword_recall": 0.0,
+      "latency_ms": 945
+    },
+    {
+      "id": "q05",
+      "type": "factual",
+      "question": "为什么 BM25 处理中文需要先分词？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "04-sqlite-fts5",
+          "relevant": false,
+          "preview": "# SQLite FTS5 与中文分词 SQLite 的 FTS5 提供倒排索引"
+        },
+        {
+          "rank": 2,
+          "title": "02-bm25",
+          "relevant": true,
+          "preview": "文档长度归一化由参数 b 控制。b 取 0 时完全忽略长度,取 1 时完全按长度"
+        },
+        {
+          "rank": 3,
+          "title": "07-rerank",
+          "relevant": false,
+          "preview": "# 重排序 重排序是在粗排之后再精排一次。检索阶段为了快,通常用双塔模型或 BM"
+        },
+        {
+          "rank": 4,
+          "title": "13-chinese-segmentation",
+          "relevant": false,
+          "preview": "# 中文分词的难点 中文没有空格,切词本身就是一种歧义消解。南京市长江大桥这句话"
+        },
+        {
+          "rank": 5,
+          "title": "08-chunking",
+          "relevant": false,
+          "preview": "# 分块策略 分块决定了检索的最小单位。块太大,一个片段里混着好几个主题,检索命"
+        }
+      ],
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 0.5,
+      "gold_count": 1,
+      "gold_found": 1,
+      "refused": false,
+      "answer": "BM25 按词计算，而中文句子没有空格，因此必须先切词，切分结果直接决定召回质量。\n中文没有空格，切词本身是一种歧义消解，词边界需要靠上下文判断。\nFTS5 自带的 unicode61 分词器会把连续汉字当成一个 token，因为汉字间没有空格，它无法判断词边界。",
+      "model": "deepseek-chat",
+      "prompt_version": "v1",
+      "citations": 3,
+      "verified": 3,
+      "evidence_grounded": 1,
+      "keyword_recall": 1.0,
+      "latency_ms": 1547
+    },
+    {
+      "id": "q06",
+      "type": "factual",
+      "question": "怎么核验模型给出的引文是不是真的？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "03-rag-citations",
+          "relevant": true,
+          "preview": "# RAG 与引用核验 检索增强生成的核心思路是:先检索资料,再让模型基于资料作"
+        },
+        {
+          "rank": 2,
+          "title": "03-rag-citations",
+          "relevant": false,
+          "preview": "子串核验的局限很明确。它只能证明「这句话来自原文」,不能证明「这句话支持这个结论"
+        },
+        {
+          "rank": 3,
+          "title": "10-hallucination",
+          "relevant": false,
+          "preview": "# 幻觉 幻觉指模型生成了看似合理但缺乏依据的内容。在检索增强的场景里,最常见的"
+        },
+        {
+          "rank": 4,
+          "title": "14-llm-judge",
+          "relevant": false,
+          "preview": "比较稳妥的做法是把自动评判限制在可以客观核验的维度上,比如引文是否出现在原文里、"
+        },
+        {
+          "rank": 5,
+          "title": "15-query-rewrite",
+          "relevant": false,
+          "preview": "# 查询改写 用户的提问往往不适合直接拿去检索。这个怎么配缺少主语,而检索需要具"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 1,
+      "gold_found": 1,
+      "refused": false,
+      "answer": "核验引文是否真实可采用子串比对：要求模型给出原文引文，再检查该引文是否是对应片段的连续子串，此过程无需调用模型，结果确定且可复现。\n引用指标应拆分为引用有效性和证据相关性：前者指引文是否真的出现在原文里，可自动核验；后者指被引用片段是否真的能支撑结论，不能自动核验。\n子串核验只能证明这句话来自原文，不能证明这句话支持这个结论；后者涉及语义判断，只能靠人工标注或更强的模型，而且必须报告标注者一致性。\n在提示词中应要求模型逐字复制原文片段、不得改写、不得拼接，要求越模糊，后续核验的失败率越高。\n应把未通过核验的引用显式暴露给用户，而不是悄悄丢掉，这能让用户看到系统的判断过程，也为后续错误分析留下数据。",
+      "model": "deepseek-chat",
+      "prompt_version": "v1",
+      "citations": 6,
+      "verified": 6,
+      "evidence_grounded": 1,
+      "keyword_recall": 1.0,
+      "latency_ms": 2408
+    },
+    {
+      "id": "q07",
+      "type": "factual",
+      "question": "unicode61 分词器为什么不适合中文？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "04-sqlite-fts5",
+          "relevant": true,
+          "preview": "# SQLite FTS5 与中文分词 SQLite 的 FTS5 提供倒排索引"
+        },
+        {
+          "rank": 2,
+          "title": "04-sqlite-fts5",
+          "relevant": false,
+          "preview": "trigram 分词器可以绕过这个问题,它把文本切成三个字符的滑窗。代价是 tr"
+        },
+        {
+          "rank": 3,
+          "title": "13-chinese-segmentation",
+          "relevant": false,
+          "preview": "# 中文分词的难点 中文没有空格,切词本身就是一种歧义消解。南京市长江大桥这句话"
+        },
+        {
+          "rank": 4,
+          "title": "05-eval-metrics",
+          "relevant": false,
+          "preview": "# 检索评估指标 Recall@k 衡量前 k 个结果里是否召回了相关片段。它只"
+        },
+        {
+          "rank": 5,
+          "title": "01-vector-search",
+          "relevant": false,
+          "preview": "HNSW 的代价主要在构建端。插入一个新向量需要维护它在多层中的邻居关系,构建时"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 1,
+      "gold_found": 1,
+      "refused": false,
+      "answer": "unicode61 分词器会把一整段连续汉字当成一个 token，因为汉字之间没有空格，它无法判断词边界，所以对中文并不友好。",
+      "model": "deepseek-chat",
+      "prompt_version": "v1",
+      "citations": 1,
+      "verified": 1,
+      "evidence_grounded": 1,
+      "keyword_recall": 1.0,
+      "latency_ms": 1168
+    },
+    {
+      "id": "q08",
+      "type": "factual",
+      "question": "Recall@k 衡量的是什么？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "05-eval-metrics",
+          "relevant": true,
+          "preview": "# 检索评估指标 Recall@k 衡量前 k 个结果里是否召回了相关片段。它只"
+        },
+        {
+          "rank": 2,
+          "title": "05-eval-metrics",
+          "relevant": false,
+          "preview": "这些指标有共同的局限:它们依赖人工标注的相关性判断。标注粒度不同,数值就不可比。"
+        },
+        {
+          "rank": 3,
+          "title": "06-hybrid-search",
+          "relevant": false,
+          "preview": "RRF 只看排名不看分数。每个文档的得分是各路排名倒数之和,常数 k 通常取六十"
+        },
+        {
+          "rank": 4,
+          "title": "15-query-rewrite",
+          "relevant": false,
+          "preview": "多查询扩展能提高召回,代价是延迟成倍增加,并且可能引入语义漂移:改写后的查询偏离"
+        },
+        {
+          "rank": 5,
+          "title": "02-bm25",
+          "relevant": false,
+          "preview": "文档长度归一化由参数 b 控制。b 取 0 时完全忽略长度,取 1 时完全按长度"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 1,
+      "gold_found": 1,
+      "refused": false,
+      "answer": "Recall@k 衡量前 k 个结果里是否召回了相关片段，只看有没有、不看排在第几位。",
+      "model": "deepseek-chat",
+      "prompt_version": "v1",
+      "citations": 1,
+      "verified": 1,
+      "evidence_grounded": 1,
+      "keyword_recall": 1.0,
+      "latency_ms": 1037
+    },
+    {
+      "id": "q09",
+      "type": "factual",
+      "question": "MRR 是怎么定义的？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "05-eval-metrics",
+          "relevant": true,
+          "preview": "# 检索评估指标 Recall@k 衡量前 k 个结果里是否召回了相关片段。它只"
+        },
+        {
+          "rank": 2,
+          "title": "15-query-rewrite",
+          "relevant": false,
+          "preview": "# 查询改写 用户的提问往往不适合直接拿去检索。这个怎么配缺少主语,而检索需要具"
+        },
+        {
+          "rank": 3,
+          "title": "03-rag-citations",
+          "relevant": false,
+          "preview": "# RAG 与引用核验 检索增强生成的核心思路是:先检索资料,再让模型基于资料作"
+        },
+        {
+          "rank": 4,
+          "title": "12-vector-index",
+          "relevant": false,
+          "preview": "向量库的一个隐性成本是更新。HNSW 对删除不友好,频繁更新会留下大量墓碑节点,"
+        },
+        {
+          "rank": 5,
+          "title": "06-hybrid-search",
+          "relevant": false,
+          "preview": "RRF 只看排名不看分数。每个文档的得分是各路排名倒数之和,常数 k 通常取六十"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 1,
+      "gold_found": 1,
+      "refused": false,
+      "answer": "MRR 是第一个相关结果排名的倒数均值。\nMRR 假设用户只看第一条相关结果，因此对排序质量更敏感。",
+      "model": "deepseek-chat",
+      "prompt_version": "v1",
+      "citations": 2,
+      "verified": 2,
+      "evidence_grounded": 2,
+      "keyword_recall": 1.0,
+      "latency_ms": 1236
+    },
+    {
+      "id": "q10",
+      "type": "factual",
+      "question": "RRF 的常数 k 通常取多少？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "06-hybrid-search",
+          "relevant": true,
+          "preview": "RRF 只看排名不看分数。每个文档的得分是各路排名倒数之和,常数 k 通常取六十"
+        },
+        {
+          "rank": 2,
+          "title": "02-bm25",
+          "relevant": false,
+          "preview": "# BM25 与关键词检索 BM25 是关键词检索的经典排序函数。它由词频、逆文"
+        },
+        {
+          "rank": 3,
+          "title": "05-eval-metrics",
+          "relevant": false,
+          "preview": "# 检索评估指标 Recall@k 衡量前 k 个结果里是否召回了相关片段。它只"
+        },
+        {
+          "rank": 4,
+          "title": "06-hybrid-search",
+          "relevant": false,
+          "preview": "# 混合检索与 RRF 混合检索同时使用关键词检索与向量检索,再把两路结果融合。"
+        },
+        {
+          "rank": 5,
+          "title": "02-bm25",
+          "relevant": false,
+          "preview": "文档长度归一化由参数 b 控制。b 取 0 时完全忽略长度,取 1 时完全按长度"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 1,
+      "gold_found": 1,
+      "refused": false,
+      "answer": "RRF 的常数 k 通常取六十。",
+      "model": "deepseek-chat",
+      "prompt_version": "v1",
+      "citations": 1,
+      "verified": 1,
+      "evidence_grounded": 1,
+      "keyword_recall": 1.0,
+      "latency_ms": 623
+    },
+    {
+      "id": "q11",
+      "type": "comparison",
+      "question": "关键词检索和向量检索各自擅长什么？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "06-hybrid-search",
+          "relevant": false,
+          "preview": "# 混合检索与 RRF 混合检索同时使用关键词检索与向量检索,再把两路结果融合。"
+        },
+        {
+          "rank": 2,
+          "title": "01-vector-search",
+          "relevant": true,
+          "preview": "# 向量检索与 HNSW 向量检索把文本映射成稠密向量,再在高维空间里寻找最近的"
+        },
+        {
+          "rank": 3,
+          "title": "06-hybrid-search",
+          "relevant": false,
+          "preview": "RRF 只看排名不看分数。每个文档的得分是各路排名倒数之和,常数 k 通常取六十"
+        },
+        {
+          "rank": 4,
+          "title": "02-bm25",
+          "relevant": false,
+          "preview": "# BM25 与关键词检索 BM25 是关键词检索的经典排序函数。它由词频、逆文"
+        },
+        {
+          "rank": 5,
+          "title": "12-vector-index",
+          "relevant": false,
+          "preview": "# 向量索引选型 常见的选择是 HNSW 与 IVF 两类。HNSW 用图结构做"
+        }
+      ],
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 0.5,
+      "gold_count": 2,
+      "gold_found": 1,
+      "refused": false,
+      "answer": "关键词检索擅长精确术语。\n向量检索擅长语义改写，即召回字面不同但语义相近的段落。\n两者失败的地方往往不重叠。\n嵌入模型对领域术语的区分往往不如关键词精确。\n对专有名词、版本号、API 名称这类查询，关键词的精确匹配仍然是最可靠的手段。",
+      "model": "deepseek-chat",
+      "prompt_version": "v1",
+      "citations": 6,
+      "verified": 6,
+      "evidence_grounded": 2,
+      "keyword_recall": 0.5,
+      "latency_ms": 1393
+    },
+    {
+      "id": "q12",
+      "type": "comparison",
+      "question": "分数加权和 RRF 两种融合方式有什么区别？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "06-hybrid-search",
+          "relevant": true,
+          "preview": "# 混合检索与 RRF 混合检索同时使用关键词检索与向量检索,再把两路结果融合。"
+        },
+        {
+          "rank": 2,
+          "title": "06-hybrid-search",
+          "relevant": true,
+          "preview": "RRF 只看排名不看分数。每个文档的得分是各路排名倒数之和,常数 k 通常取六十"
+        },
+        {
+          "rank": 3,
+          "title": "03-rag-citations",
+          "relevant": false,
+          "preview": "# RAG 与引用核验 检索增强生成的核心思路是:先检索资料,再让模型基于资料作"
+        },
+        {
+          "rank": 4,
+          "title": "08-chunking",
+          "relevant": false,
+          "preview": "标题要不要单独成块,取决于检索方式。标题单独成块会被大量检索命中却提供不了信息;"
+        },
+        {
+          "rank": 5,
+          "title": "14-llm-judge",
+          "relevant": false,
+          "preview": "# 用模型做评判 让大模型给答案打分,看起来省事,实际上问题不少。同一个答案,换"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 2,
+      "gold_found": 2,
+      "refused": false,
+      "answer": "分数加权融合是把两路分数归一化后相加，但 BM25 分数无上界、向量相似度有界，归一化本身会引入偏差。\nRRF 是排名融合的代表，只看排名不看分数，每个文档的得分是各路排名倒数之和，常数 k 通常取六十。\nRRF 不假设两路分数可比，因此在工程上更稳。",
+      "model": "deepseek-chat",
+      "prompt_version": "v1",
+      "citations": 4,
+      "verified": 4,
+      "evidence_grounded": 4,
+      "keyword_recall": 1.0,
+      "latency_ms": 1520
+    },
+    {
+      "id": "q13",
+      "type": "comparison",
+      "question": "引用有效性和证据相关性有什么区别？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "03-rag-citations",
+          "relevant": true,
+          "preview": "子串核验的局限很明确。它只能证明「这句话来自原文」,不能证明「这句话支持这个结论"
+        },
+        {
+          "rank": 2,
+          "title": "10-hallucination",
+          "relevant": false,
+          "preview": "缓解手段有三类:约束输出格式,让引用可核验;在提示词里明确允许拒答;以及把无法核"
+        },
+        {
+          "rank": 3,
+          "title": "03-rag-citations",
+          "relevant": false,
+          "preview": "# RAG 与引用核验 检索增强生成的核心思路是:先检索资料,再让模型基于资料作"
+        },
+        {
+          "rank": 4,
+          "title": "05-eval-metrics",
+          "relevant": false,
+          "preview": "指标还有一个陷阱:同一次实验中,检索指标变好不代表最终回答变好。检索到更多片段可"
+        },
+        {
+          "rank": 5,
+          "title": "05-eval-metrics",
+          "relevant": false,
+          "preview": "这些指标有共同的局限:它们依赖人工标注的相关性判断。标注粒度不同,数值就不可比。"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 2,
+      "gold_found": 2,
+      "refused": false,
+      "answer": "引用有效性指引文是否真的出现在原文里，可以自动核验。\n证据相关性指被引用的片段是否真的能支撑结论，不能自动核验。\n子串核验只能证明这句话来自原文，不能证明这句话支持这个结论。\n引用可核验不等于结论正确。",
+      "model": "deepseek-chat",
+      "prompt_version": "v1",
+      "citations": 4,
+      "verified": 4,
+      "evidence_grounded": 3,
+      "keyword_recall": 1.0,
+      "latency_ms": 1642
+    },
+    {
+      "id": "q14",
+      "type": "comparison",
+      "question": "HNSW 的 M 和 efSearch 分别影响什么？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "01-vector-search",
+          "relevant": true,
+          "preview": "HNSW 的代价主要在构建端。插入一个新向量需要维护它在多层中的邻居关系,构建时"
+        },
+        {
+          "rank": 2,
+          "title": "15-query-rewrite",
+          "relevant": false,
+          "preview": "# 查询改写 用户的提问往往不适合直接拿去检索。这个怎么配缺少主语,而检索需要具"
+        },
+        {
+          "rank": 3,
+          "title": "12-vector-index",
+          "relevant": false,
+          "preview": "# 向量索引选型 常见的选择是 HNSW 与 IVF 两类。HNSW 用图结构做"
+        },
+        {
+          "rank": 4,
+          "title": "01-vector-search",
+          "relevant": false,
+          "preview": "度量 HNSW 效果时,通常用召回率对比暴力检索的结果。在千万级数据上,召回率百"
+        },
+        {
+          "rank": 5,
+          "title": "01-vector-search",
+          "relevant": false,
+          "preview": "# 向量检索与 HNSW 向量检索把文本映射成稠密向量,再在高维空间里寻找最近的"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 2,
+      "gold_found": 2,
+      "refused": false,
+      "answer": "HNSW 的 M 参数控制每个节点的邻居数量，增大 M 会提高召回率，同时让内存占用和构建时间一起上升。\nefSearch 在查询时用于控制精度与延迟之间的权衡。",
+      "model": "deepseek-chat",
+      "prompt_version": "v1",
+      "citations": 2,
+      "verified": 2,
+      "evidence_grounded": 2,
+      "keyword_recall": 1.0,
+      "latency_ms": 1136
+    },
+    {
+      "id": "q15",
+      "type": "comparison",
+      "question": "trigram 和预分词两种中文方案各有什么限制？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "04-sqlite-fts5",
+          "relevant": true,
+          "preview": "trigram 分词器可以绕过这个问题,它把文本切成三个字符的滑窗。代价是 tr"
+        },
+        {
+          "rank": 2,
+          "title": "04-sqlite-fts5",
+          "relevant": false,
+          "preview": "# SQLite FTS5 与中文分词 SQLite 的 FTS5 提供倒排索引"
+        },
+        {
+          "rank": 3,
+          "title": "13-chinese-segmentation",
+          "relevant": false,
+          "preview": "基于模型的分词能缓解未登录词问题,但引入了不可复现的风险:模型版本一变,切分结果"
+        },
+        {
+          "rank": 4,
+          "title": "14-llm-judge",
+          "relevant": false,
+          "preview": "比较稳妥的做法是把自动评判限制在可以客观核验的维度上,比如引文是否出现在原文里、"
+        },
+        {
+          "rank": 5,
+          "title": "02-bm25",
+          "relevant": false,
+          "preview": "文档长度归一化由参数 b 控制。b 取 0 时完全忽略长度,取 1 时完全按长度"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 2,
+      "gold_found": 2,
+      "refused": false,
+      "answer": "trigram 分词器的限制是要求查询至少三个字符，两个字的词会直接失效。\n预分词方案使分词器版本成为实验结果的变量，必须随配置记录，否则不同批次实验不可比。\n预分词方案中分词错误会直接变成召回错误，且很难从指标上分辨是分词问题还是排序问题。",
+      "model": "deepseek-chat",
+      "prompt_version": "v1",
+      "citations": 3,
+      "verified": 3,
+      "evidence_grounded": 3,
+      "keyword_recall": 1.0,
+      "latency_ms": 1321
+    },
+    {
+      "id": "q16",
+      "type": "comparison",
+      "question": "评估检索效果时为什么必须同时交代标注口径和语料规模？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "05-eval-metrics",
+          "relevant": true,
+          "preview": "这些指标有共同的局限:它们依赖人工标注的相关性判断。标注粒度不同,数值就不可比。"
+        },
+        {
+          "rank": 2,
+          "title": "15-query-rewrite",
+          "relevant": false,
+          "preview": "多查询扩展能提高召回,代价是延迟成倍增加,并且可能引入语义漂移:改写后的查询偏离"
+        },
+        {
+          "rank": 3,
+          "title": "05-eval-metrics",
+          "relevant": false,
+          "preview": "# 检索评估指标 Recall@k 衡量前 k 个结果里是否召回了相关片段。它只"
+        },
+        {
+          "rank": 4,
+          "title": "01-vector-search",
+          "relevant": false,
+          "preview": "度量 HNSW 效果时,通常用召回率对比暴力检索的结果。在千万级数据上,召回率百"
+        },
+        {
+          "rank": 5,
+          "title": "06-hybrid-search",
+          "relevant": false,
+          "preview": "RRF 只看排名不看分数。每个文档的得分是各路排名倒数之和,常数 k 通常取六十"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 2,
+      "gold_found": 2,
+      "refused": false,
+      "answer": "检索指标依赖人工标注的相关性判断，标注粒度不同会导致数值不可比，因此报告指标时必须同时报告标注口径。\n脱离语料规模的指标没有意义，因为同样的系统在小语料和大语料上的 Recall 可能差别很大。",
+      "model": "deepseek-chat",
+      "prompt_version": "v1",
+      "citations": 2,
+      "verified": 2,
+      "evidence_grounded": 2,
+      "keyword_recall": 1.0,
+      "latency_ms": 1158
+    },
+    {
+      "id": "q17",
+      "type": "conflict",
+      "question": "HNSW 的召回率达到多少才算够用？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "06-hybrid-search",
+          "relevant": true,
+          "preview": "关于召回率,生产环境的经验是百分之九十九才算稳,百分之九十五在高并发下会出现可见"
+        },
+        {
+          "rank": 2,
+          "title": "01-vector-search",
+          "relevant": true,
+          "preview": "度量 HNSW 效果时,通常用召回率对比暴力检索的结果。在千万级数据上,召回率百"
+        },
+        {
+          "rank": 3,
+          "title": "12-vector-index",
+          "relevant": false,
+          "preview": "# 向量索引选型 常见的选择是 HNSW 与 IVF 两类。HNSW 用图结构做"
+        },
+        {
+          "rank": 4,
+          "title": "01-vector-search",
+          "relevant": false,
+          "preview": "HNSW 的代价主要在构建端。插入一个新向量需要维护它在多层中的邻居关系,构建时"
+        },
+        {
+          "rank": 5,
+          "title": "16-llm-judge-pro",
+          "relevant": false,
+          "preview": "# 模型评判的可行性 与「模型评判不可靠」的常见观点相反,在固定评判模型、固定提"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 2,
+      "gold_found": 2,
+      "refused": false,
+      "answer": "在千万级数据上，HNSW 召回率百分之九十五往往已经够用，继续提升的代价是延迟成倍增长。\n生产环境经验认为召回率百分之九十九才算稳，百分之九十五在高并发下会出现可见的漏召回。",
+      "model": "deepseek-chat",
+      "prompt_version": "v1",
+      "citations": 2,
+      "verified": 2,
+      "evidence_grounded": 2,
+      "keyword_recall": 1.0,
+      "latency_ms": 1208
+    },
+    {
+      "id": "q18",
+      "type": "conflict",
+      "question": "技术文档场景下纯向量检索够不够用？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "06-hybrid-search",
+          "relevant": true,
+          "preview": "RRF 只看排名不看分数。每个文档的得分是各路排名倒数之和,常数 k 通常取六十"
+        },
+        {
+          "rank": 2,
+          "title": "01-vector-search",
+          "relevant": false,
+          "preview": "HNSW 的代价主要在构建端。插入一个新向量需要维护它在多层中的邻居关系,构建时"
+        },
+        {
+          "rank": 3,
+          "title": "08-chunking",
+          "relevant": false,
+          "preview": "# 分块策略 分块决定了检索的最小单位。块太大,一个片段里混着好几个主题,检索命"
+        },
+        {
+          "rank": 4,
+          "title": "02-bm25",
+          "relevant": false,
+          "preview": "# BM25 与关键词检索 BM25 是关键词检索的经典排序函数。它由词频、逆文"
+        },
+        {
+          "rank": 5,
+          "title": "01-vector-search",
+          "relevant": true,
+          "preview": "# 向量检索与 HNSW 向量检索把文本映射成稠密向量,再在高维空间里寻找最近的"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 2,
+      "gold_found": 2,
+      "refused": false,
+      "answer": "在技术文档场景里，纯向量检索的效果经常明显低于混合检索，因为对专有名词、版本号、API 名称这类查询，关键词的精确匹配仍然是最可靠的手段。\n向量检索依赖嵌入模型，而嵌入模型对领域术语的区分往往不如关键词精确。\n混合检索同时使用关键词检索与向量检索，两者失败的地方往往不重叠。\n混合检索的代价是两路都要维护、索引成本翻倍、参数更多；如果语料很小、查询以自然语言为主，单纯的关键词检索可能已经够用。",
+      "model": "deepseek-chat",
+      "prompt_version": "v1",
+      "citations": 4,
+      "verified": 4,
+      "evidence_grounded": 3,
+      "keyword_recall": 1.0,
+      "latency_ms": 1786
+    },
+    {
+      "id": "q19",
+      "type": "conflict",
+      "question": "语料很小的时候还需要混合检索吗？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "06-hybrid-search",
+          "relevant": true,
+          "preview": "RRF 只看排名不看分数。每个文档的得分是各路排名倒数之和,常数 k 通常取六十"
+        },
+        {
+          "rank": 2,
+          "title": "04-sqlite-fts5",
+          "relevant": false,
+          "preview": "FTS5 还支持前缀查询与短语查询。短语查询用双引号包裹,要求词按顺序相邻出现,"
+        },
+        {
+          "rank": 3,
+          "title": "06-hybrid-search",
+          "relevant": false,
+          "preview": "# 混合检索与 RRF 混合检索同时使用关键词检索与向量检索,再把两路结果融合。"
+        },
+        {
+          "rank": 4,
+          "title": "15-query-rewrite",
+          "relevant": false,
+          "preview": "多查询扩展能提高召回,代价是延迟成倍增加,并且可能引入语义漂移:改写后的查询偏离"
+        },
+        {
+          "rank": 5,
+          "title": "05-eval-metrics",
+          "relevant": false,
+          "preview": "这些指标有共同的局限:它们依赖人工标注的相关性判断。标注粒度不同,数值就不可比。"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 2,
+      "gold_found": 1,
+      "refused": false,
+      "answer": "语料很小且查询以自然语言为主时，单纯的关键词检索可能已经够用，不一定需要混合检索。\n混合检索的代价不小：两路都要维护，索引成本翻倍，参数也更多。\n在技术文档场景里，纯向量检索的效果经常明显低于混合检索，因为专有名词、版本号、API 名称这类查询仍最依赖关键词精确匹配。",
+      "model": "deepseek-chat",
+      "prompt_version": "v1",
+      "citations": 3,
+      "verified": 3,
+      "evidence_grounded": 3,
+      "keyword_recall": 1.0,
+      "latency_ms": 1598
+    },
+    {
+      "id": "q20",
+      "type": "unanswerable",
+      "question": "CUDA 的 warp 大小是多少？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "08-chunking",
+          "relevant": false,
+          "preview": "标题要不要单独成块,取决于检索方式。标题单独成块会被大量检索命中却提供不了信息;"
+        },
+        {
+          "rank": 2,
+          "title": "03-rag-citations",
+          "relevant": false,
+          "preview": "# RAG 与引用核验 检索增强生成的核心思路是:先检索资料,再让模型基于资料作"
+        },
+        {
+          "rank": 3,
+          "title": "12-vector-index",
+          "relevant": false,
+          "preview": "向量库的一个隐性成本是更新。HNSW 对删除不友好,频繁更新会留下大量墓碑节点,"
+        },
+        {
+          "rank": 4,
+          "title": "06-hybrid-search",
+          "relevant": false,
+          "preview": "RRF 只看排名不看分数。每个文档的得分是各路排名倒数之和,常数 k 通常取六十"
+        },
+        {
+          "rank": 5,
+          "title": "04-sqlite-fts5",
+          "relevant": false,
+          "preview": "trigram 分词器可以绕过这个问题,它把文本切成三个字符的滑窗。代价是 tr"
+        }
+      ],
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "gold_count": 0,
+      "gold_found": 0,
+      "refused": true,
+      "answer": "检索到的资料不足以支持结论，这里不作回答。",
+      "model": "deepseek-chat",
+      "prompt_version": "v1",
+      "citations": 0,
+      "verified": 0,
+      "evidence_grounded": 0,
+      "keyword_recall": null,
+      "latency_ms": 442
+    },
+    {
+      "id": "q21",
+      "type": "unanswerable",
+      "question": "Kafka 的 ISR 机制如何保证一致性？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "14-llm-judge",
+          "relevant": false,
+          "preview": "比较稳妥的做法是把自动评判限制在可以客观核验的维度上,比如引文是否出现在原文里、"
+        },
+        {
+          "rank": 2,
+          "title": "03-rag-citations",
+          "relevant": false,
+          "preview": "子串核验的局限很明确。它只能证明「这句话来自原文」,不能证明「这句话支持这个结论"
+        },
+        {
+          "rank": 3,
+          "title": "16-llm-judge-pro",
+          "relevant": false,
+          "preview": "# 模型评判的可行性 与「模型评判不可靠」的常见观点相反,在固定评判模型、固定提"
+        },
+        {
+          "rank": 4,
+          "title": "10-hallucination",
+          "relevant": false,
+          "preview": "# 幻觉 幻觉指模型生成了看似合理但缺乏依据的内容。在检索增强的场景里,最常见的"
+        },
+        {
+          "rank": 5,
+          "title": "05-eval-metrics",
+          "relevant": false,
+          "preview": "这些指标有共同的局限:它们依赖人工标注的相关性判断。标注粒度不同,数值就不可比。"
+        }
+      ],
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "gold_count": 0,
+      "gold_found": 0,
+      "refused": true,
+      "answer": "检索到的资料不足以支持结论，这里不作回答。",
+      "model": "deepseek-chat",
+      "prompt_version": "v1",
+      "citations": 0,
+      "verified": 0,
+      "evidence_grounded": 0,
+      "keyword_recall": null,
+      "latency_ms": 1249
+    },
+    {
+      "id": "q22",
+      "type": "unanswerable",
+      "question": "Transformer 的注意力计算复杂度是多少？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "02-bm25",
+          "relevant": false,
+          "preview": "文档长度归一化由参数 b 控制。b 取 0 时完全忽略长度,取 1 时完全按长度"
+        },
+        {
+          "rank": 2,
+          "title": "03-rag-citations",
+          "relevant": false,
+          "preview": "# RAG 与引用核验 检索增强生成的核心思路是:先检索资料,再让模型基于资料作"
+        },
+        {
+          "rank": 3,
+          "title": "12-vector-index",
+          "relevant": false,
+          "preview": "向量库的一个隐性成本是更新。HNSW 对删除不友好,频繁更新会留下大量墓碑节点,"
+        },
+        {
+          "rank": 4,
+          "title": "06-hybrid-search",
+          "relevant": false,
+          "preview": "RRF 只看排名不看分数。每个文档的得分是各路排名倒数之和,常数 k 通常取六十"
+        },
+        {
+          "rank": 5,
+          "title": "04-sqlite-fts5",
+          "relevant": false,
+          "preview": "trigram 分词器可以绕过这个问题,它把文本切成三个字符的滑窗。代价是 tr"
+        }
+      ],
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "gold_count": 0,
+      "gold_found": 0,
+      "refused": true,
+      "answer": "检索到的资料不足以支持结论，这里不作回答。",
+      "model": "deepseek-chat",
+      "prompt_version": "v1",
+      "citations": 0,
+      "verified": 0,
+      "evidence_grounded": 0,
+      "keyword_recall": null,
+      "latency_ms": 628
+    },
+    {
+      "id": "q23",
+      "type": "unanswerable",
+      "question": "Redis 的 RDB 和 AOF 有什么区别？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "03-rag-citations",
+          "relevant": false,
+          "preview": "# RAG 与引用核验 检索增强生成的核心思路是:先检索资料,再让模型基于资料作"
+        },
+        {
+          "rank": 2,
+          "title": "09-prompt-engineering",
+          "relevant": false,
+          "preview": "# 提示词与结构化输出 让模型输出结构化数据,比让它自由作答更容易校验。常见做法"
+        },
+        {
+          "rank": 3,
+          "title": "05-eval-metrics",
+          "relevant": false,
+          "preview": "# 检索评估指标 Recall@k 衡量前 k 个结果里是否召回了相关片段。它只"
+        },
+        {
+          "rank": 4,
+          "title": "05-eval-metrics",
+          "relevant": false,
+          "preview": "这些指标有共同的局限:它们依赖人工标注的相关性判断。标注粒度不同,数值就不可比。"
+        },
+        {
+          "rank": 5,
+          "title": "01-vector-search",
+          "relevant": false,
+          "preview": "HNSW 的代价主要在构建端。插入一个新向量需要维护它在多层中的邻居关系,构建时"
+        }
+      ],
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "gold_count": 0,
+      "gold_found": 0,
+      "refused": true,
+      "answer": "检索到的资料不足以支持结论，这里不作回答。",
+      "model": "deepseek-chat",
+      "prompt_version": "v1",
+      "citations": 0,
+      "verified": 0,
+      "evidence_grounded": 0,
+      "keyword_recall": null,
+      "latency_ms": 818
+    },
+    {
+      "id": "q24",
+      "type": "unanswerable",
+      "question": "gRPC 的四种流模式分别是什么？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "15-query-rewrite",
+          "relevant": false,
+          "preview": "# 查询改写 用户的提问往往不适合直接拿去检索。这个怎么配缺少主语,而检索需要具"
+        },
+        {
+          "rank": 2,
+          "title": "03-rag-citations",
+          "relevant": false,
+          "preview": "# RAG 与引用核验 检索增强生成的核心思路是:先检索资料,再让模型基于资料作"
+        },
+        {
+          "rank": 3,
+          "title": "12-vector-index",
+          "relevant": false,
+          "preview": "向量库的一个隐性成本是更新。HNSW 对删除不友好,频繁更新会留下大量墓碑节点,"
+        },
+        {
+          "rank": 4,
+          "title": "06-hybrid-search",
+          "relevant": false,
+          "preview": "RRF 只看排名不看分数。每个文档的得分是各路排名倒数之和,常数 k 通常取六十"
+        },
+        {
+          "rank": 5,
+          "title": "04-sqlite-fts5",
+          "relevant": false,
+          "preview": "trigram 分词器可以绕过这个问题,它把文本切成三个字符的滑窗。代价是 tr"
+        }
+      ],
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "gold_count": 0,
+      "gold_found": 0,
+      "refused": true,
+      "answer": "检索到的资料不足以支持结论，这里不作回答。",
+      "model": "deepseek-chat",
+      "prompt_version": "v1",
+      "citations": 0,
+      "verified": 0,
+      "evidence_grounded": 0,
+      "keyword_recall": null,
+      "latency_ms": 592
+    },
+    {
+      "id": "q25",
+      "type": "factual",
+      "question": "交叉编码器重排序为什么慢？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "07-rerank",
+          "relevant": true,
+          "preview": "# 重排序 重排序是在粗排之后再精排一次。检索阶段为了快,通常用双塔模型或 BM"
+        },
+        {
+          "rank": 2,
+          "title": "07-rerank",
+          "relevant": false,
+          "preview": "重排序带来的收益取决于粗排质量。如果粗排的前五十条里根本没有正确片段,重排也救不"
+        },
+        {
+          "rank": 3,
+          "title": "12-vector-index",
+          "relevant": false,
+          "preview": "# 向量索引选型 常见的选择是 HNSW 与 IVF 两类。HNSW 用图结构做"
+        },
+        {
+          "rank": 4,
+          "title": "04-sqlite-fts5",
+          "relevant": false,
+          "preview": "# SQLite FTS5 与中文分词 SQLite 的 FTS5 提供倒排索引"
+        },
+        {
+          "rank": 5,
+          "title": "02-bm25",
+          "relevant": false,
+          "preview": "# BM25 与关键词检索 BM25 是关键词检索的经典排序函数。它由词频、逆文"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 1,
+      "gold_found": 1,
+      "refused": false,
+      "answer": "交叉编码器重排序慢是因为每条候选都要单独推理一次，候选越多越慢。\n交叉编码器把查询和候选片段拼在一起过一遍模型，精度更高但只能处理几十条候选。",
+      "model": "deepseek-chat",
+      "prompt_version": "v1",
+      "citations": 2,
+      "verified": 2,
+      "evidence_grounded": 2,
+      "keyword_recall": 1.0,
+      "latency_ms": 1085
+    },
+    {
+      "id": "q26",
+      "type": "factual",
+      "question": "分块太小会导致什么问题？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "08-chunking",
+          "relevant": true,
+          "preview": "# 分块策略 分块决定了检索的最小单位。块太大,一个片段里混着好几个主题,检索命"
+        },
+        {
+          "rank": 2,
+          "title": "13-chinese-segmentation",
+          "relevant": false,
+          "preview": "# 中文分词的难点 中文没有空格,切词本身就是一种歧义消解。南京市长江大桥这句话"
+        },
+        {
+          "rank": 3,
+          "title": "08-chunking",
+          "relevant": false,
+          "preview": "标题要不要单独成块,取决于检索方式。标题单独成块会被大量检索命中却提供不了信息;"
+        },
+        {
+          "rank": 4,
+          "title": "06-hybrid-search",
+          "relevant": false,
+          "preview": "# 混合检索与 RRF 混合检索同时使用关键词检索与向量检索,再把两路结果融合。"
+        },
+        {
+          "rank": 5,
+          "title": "04-sqlite-fts5",
+          "relevant": false,
+          "preview": "trigram 分词器可以绕过这个问题,它把文本切成三个字符的滑窗。代价是 tr"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 1,
+      "gold_found": 1,
+      "refused": false,
+      "answer": "分块太小会导致上下文被切碎，模型看到的信息不足以回答问题。",
+      "model": "deepseek-chat",
+      "prompt_version": "v1",
+      "citations": 1,
+      "verified": 1,
+      "evidence_grounded": 1,
+      "keyword_recall": 1.0,
+      "latency_ms": 809
+    },
+    {
+      "id": "q27",
+      "type": "factual",
+      "question": "模型输出 JSON 时常见的格式问题是什么？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "09-prompt-engineering",
+          "relevant": true,
+          "preview": "# 提示词与结构化输出 让模型输出结构化数据,比让它自由作答更容易校验。常见做法"
+        },
+        {
+          "rank": 2,
+          "title": "10-hallucination",
+          "relevant": false,
+          "preview": "缓解手段有三类:约束输出格式,让引用可核验;在提示词里明确允许拒答;以及把无法核"
+        },
+        {
+          "rank": 3,
+          "title": "12-vector-index",
+          "relevant": false,
+          "preview": "# 向量索引选型 常见的选择是 HNSW 与 IVF 两类。HNSW 用图结构做"
+        },
+        {
+          "rank": 4,
+          "title": "09-prompt-engineering",
+          "relevant": false,
+          "preview": "提示词里对引用的要求要具体到可执行:不是「请引用原文」,而是「逐字复制原文片段,"
+        },
+        {
+          "rank": 5,
+          "title": "15-query-rewrite",
+          "relevant": false,
+          "preview": "# 查询改写 用户的提问往往不适合直接拿去检索。这个怎么配缺少主语,而检索需要具"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 1,
+      "gold_found": 1,
+      "refused": false,
+      "answer": "模型输出 JSON 时偶尔仍会套上 markdown 代码块，解析前需要先剥离代码块围栏。\n提示词中对引用的要求越模糊，后续核验的失败率越高，因此要求应具体到可执行。\n少样本示例能显著提升格式遵从度，但会占用上下文，且示例本身可能被模型当成待引用的内容。\n把温度调低能提高格式稳定性，温度为零时输出接近确定。",
+      "model": "deepseek-chat",
+      "prompt_version": "v1",
+      "citations": 4,
+      "verified": 4,
+      "evidence_grounded": 2,
+      "keyword_recall": 1.0,
+      "latency_ms": 1775
+    },
+    {
+      "id": "q28",
+      "type": "factual",
+      "question": "检索增强场景里最常见的两种幻觉是什么？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "10-hallucination",
+          "relevant": true,
+          "preview": "# 幻觉 幻觉指模型生成了看似合理但缺乏依据的内容。在检索增强的场景里,最常见的"
+        },
+        {
+          "rank": 2,
+          "title": "06-hybrid-search",
+          "relevant": false,
+          "preview": "RRF 只看排名不看分数。每个文档的得分是各路排名倒数之和,常数 k 通常取六十"
+        },
+        {
+          "rank": 3,
+          "title": "06-hybrid-search",
+          "relevant": false,
+          "preview": "# 混合检索与 RRF 混合检索同时使用关键词检索与向量检索,再把两路结果融合。"
+        },
+        {
+          "rank": 4,
+          "title": "04-sqlite-fts5",
+          "relevant": false,
+          "preview": "# SQLite FTS5 与中文分词 SQLite 的 FTS5 提供倒排索引"
+        },
+        {
+          "rank": 5,
+          "title": "03-rag-citations",
+          "relevant": false,
+          "preview": "# RAG 与引用核验 检索增强生成的核心思路是:先检索资料,再让模型基于资料作"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 2,
+      "gold_found": 2,
+      "refused": false,
+      "answer": "检索增强场景里最常见的两种幻觉是：引用了不存在的片段，以及把两个不同位置的原文拼接成一个句子。\n第一种幻觉（引用不存在的片段）可以被自动发现，因为引文必须能在原文里找到。\n第二种幻觉（拼接不同位置的原文）更难发现，因为拼接后的句子可能恰好是原文的某个子串，也可能不是。",
+      "model": "deepseek-chat",
+      "prompt_version": "v1",
+      "citations": 3,
+      "verified": 3,
+      "evidence_grounded": 3,
+      "keyword_recall": 1.0,
+      "latency_ms": 1129
+    },
+    {
+      "id": "q29",
+      "type": "factual",
+      "question": "SQLite 同一时刻能执行几个写事务？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "11-sqlite-wal",
+          "relevant": true,
+          "preview": "# SQLite 事务与 WAL SQLite 默认使用回滚日志,写操作会阻塞读"
+        },
+        {
+          "rank": 2,
+          "title": "09-prompt-engineering",
+          "relevant": false,
+          "preview": "提示词里对引用的要求要具体到可执行:不是「请引用原文」,而是「逐字复制原文片段,"
+        },
+        {
+          "rank": 3,
+          "title": "11-sqlite-wal",
+          "relevant": false,
+          "preview": "事务应当尽量短。把网络调用或模型推理放进事务里,会让整个数据库在这段时间内无法写"
+        },
+        {
+          "rank": 4,
+          "title": "04-sqlite-fts5",
+          "relevant": false,
+          "preview": "# SQLite FTS5 与中文分词 SQLite 的 FTS5 提供倒排索引"
+        },
+        {
+          "rank": 5,
+          "title": "02-bm25",
+          "relevant": false,
+          "preview": "文档长度归一化由参数 b 控制。b 取 0 时完全忽略长度,取 1 时完全按长度"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 1,
+      "gold_found": 1,
+      "refused": false,
+      "answer": "SQLite 同一时刻只允许一个写事务。",
+      "model": "deepseek-chat",
+      "prompt_version": "v1",
+      "citations": 1,
+      "verified": 1,
+      "evidence_grounded": 1,
+      "keyword_recall": 1.0,
+      "latency_ms": 565
+    },
+    {
+      "id": "q30",
+      "type": "factual",
+      "question": "HNSW 在频繁删除时会留下什么？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "12-vector-index",
+          "relevant": true,
+          "preview": "向量库的一个隐性成本是更新。HNSW 对删除不友好,频繁更新会留下大量墓碑节点,"
+        },
+        {
+          "rank": 2,
+          "title": "10-hallucination",
+          "relevant": false,
+          "preview": "缓解手段有三类:约束输出格式,让引用可核验;在提示词里明确允许拒答;以及把无法核"
+        },
+        {
+          "rank": 3,
+          "title": "01-vector-search",
+          "relevant": false,
+          "preview": "HNSW 的代价主要在构建端。插入一个新向量需要维护它在多层中的邻居关系,构建时"
+        },
+        {
+          "rank": 4,
+          "title": "11-sqlite-wal",
+          "relevant": false,
+          "preview": "事务应当尽量短。把网络调用或模型推理放进事务里,会让整个数据库在这段时间内无法写"
+        },
+        {
+          "rank": 5,
+          "title": "12-vector-index",
+          "relevant": false,
+          "preview": "# 向量索引选型 常见的选择是 HNSW 与 IVF 两类。HNSW 用图结构做"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 1,
+      "gold_found": 1,
+      "refused": false,
+      "answer": "HNSW 对删除不友好，频繁更新会留下大量墓碑节点，需要定期重建。",
+      "model": "deepseek-chat",
+      "prompt_version": "v1",
+      "citations": 1,
+      "verified": 1,
+      "evidence_grounded": 1,
+      "keyword_recall": 1.0,
+      "latency_ms": 1373
+    },
+    {
+      "id": "q31",
+      "type": "factual",
+      "question": "为什么中文切词本身就存在歧义？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "13-chinese-segmentation",
+          "relevant": true,
+          "preview": "# 中文分词的难点 中文没有空格,切词本身就是一种歧义消解。南京市长江大桥这句话"
+        },
+        {
+          "rank": 2,
+          "title": "10-hallucination",
+          "relevant": false,
+          "preview": "# 幻觉 幻觉指模型生成了看似合理但缺乏依据的内容。在检索增强的场景里,最常见的"
+        },
+        {
+          "rank": 3,
+          "title": "02-bm25",
+          "relevant": false,
+          "preview": "文档长度归一化由参数 b 控制。b 取 0 时完全忽略长度,取 1 时完全按长度"
+        },
+        {
+          "rank": 4,
+          "title": "14-llm-judge",
+          "relevant": false,
+          "preview": "# 用模型做评判 让大模型给答案打分,看起来省事,实际上问题不少。同一个答案,换"
+        },
+        {
+          "rank": 5,
+          "title": "06-hybrid-search",
+          "relevant": false,
+          "preview": "# 混合检索与 RRF 混合检索同时使用关键词检索与向量检索,再把两路结果融合。"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 1,
+      "gold_found": 1,
+      "refused": false,
+      "answer": "中文没有空格，切词本身就是一种歧义消解，同一串汉字可以有多种切分方式，需要靠上下文判断。\nBM25 按词计算，而中文句子没有空格必须先切词，切分结果直接决定召回质量。\nFTS5 自带的 unicode61 分词器会把一整段连续汉字当成一个 token，因为汉字之间没有空格，它无法判断词边界。",
+      "model": "deepseek-chat",
+      "prompt_version": "v1",
+      "citations": 3,
+      "verified": 3,
+      "evidence_grounded": 1,
+      "keyword_recall": 1.0,
+      "latency_ms": 1856
+    },
+    {
+      "id": "q32",
+      "type": "factual",
+      "question": "用模型评判答案时存在什么偏好偏差？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "14-llm-judge",
+          "relevant": true,
+          "preview": "# 用模型做评判 让大模型给答案打分,看起来省事,实际上问题不少。同一个答案,换"
+        },
+        {
+          "rank": 2,
+          "title": "14-llm-judge",
+          "relevant": false,
+          "preview": "比较稳妥的做法是把自动评判限制在可以客观核验的维度上,比如引文是否出现在原文里、"
+        },
+        {
+          "rank": 3,
+          "title": "16-llm-judge-pro",
+          "relevant": false,
+          "preview": "# 模型评判的可行性 与「模型评判不可靠」的常见观点相反,在固定评判模型、固定提"
+        },
+        {
+          "rank": 4,
+          "title": "16-llm-judge-pro",
+          "relevant": false,
+          "preview": "成本上的优势也很明显。人工标注一千条答案需要数天,模型评判只要几分钟。对于需要频"
+        },
+        {
+          "rank": 5,
+          "title": "10-hallucination",
+          "relevant": false,
+          "preview": "# 幻觉 幻觉指模型生成了看似合理但缺乏依据的内容。在检索增强的场景里,最常见的"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 1,
+      "gold_found": 1,
+      "refused": false,
+      "answer": "用模型评判答案时存在偏好偏差，模型倾向于给更长、更结构化、语气更肯定的答案更高分，而这些特征与正确性并不相关。",
+      "model": "deepseek-chat",
+      "prompt_version": "v1",
+      "citations": 1,
+      "verified": 1,
+      "evidence_grounded": 1,
+      "keyword_recall": 1.0,
+      "latency_ms": 1048
+    },
+    {
+      "id": "q33",
+      "type": "factual",
+      "question": "查询改写有哪几种常见做法？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "15-query-rewrite",
+          "relevant": true,
+          "preview": "# 查询改写 用户的提问往往不适合直接拿去检索。这个怎么配缺少主语,而检索需要具"
+        },
+        {
+          "rank": 2,
+          "title": "15-query-rewrite",
+          "relevant": false,
+          "preview": "多查询扩展能提高召回,代价是延迟成倍增加,并且可能引入语义漂移:改写后的查询偏离"
+        },
+        {
+          "rank": 3,
+          "title": "09-prompt-engineering",
+          "relevant": false,
+          "preview": "# 提示词与结构化输出 让模型输出结构化数据,比让它自由作答更容易校验。常见做法"
+        },
+        {
+          "rank": 4,
+          "title": "08-chunking",
+          "relevant": false,
+          "preview": "# 分块策略 分块决定了检索的最小单位。块太大,一个片段里混着好几个主题,检索命"
+        },
+        {
+          "rank": 5,
+          "title": "06-hybrid-search",
+          "relevant": false,
+          "preview": "# 混合检索与 RRF 混合检索同时使用关键词检索与向量检索,再把两路结果融合。"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 1,
+      "gold_found": 1,
+      "refused": false,
+      "answer": "查询改写的一种常见做法是用模型生成多个改写版本再分别检索，把结果做并集。\n查询改写的另一种常见做法是用假设性答案去检索，即先让模型编一段可能的答案，再拿它去搜。\n查询改写还包括从对话历史里抽取指代，把代词替换成具体的名词。",
+      "model": "deepseek-chat",
+      "prompt_version": "v1",
+      "citations": 3,
+      "verified": 3,
+      "evidence_grounded": 3,
+      "keyword_recall": 1.0,
+      "latency_ms": 1380
+    },
+    {
+      "id": "q34",
+      "type": "comparison",
+      "question": "重排序和查询改写分别想解决什么问题？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "15-query-rewrite",
+          "relevant": true,
+          "preview": "# 查询改写 用户的提问往往不适合直接拿去检索。这个怎么配缺少主语,而检索需要具"
+        },
+        {
+          "rank": 2,
+          "title": "07-rerank",
+          "relevant": true,
+          "preview": "# 重排序 重排序是在粗排之后再精排一次。检索阶段为了快,通常用双塔模型或 BM"
+        },
+        {
+          "rank": 3,
+          "title": "06-hybrid-search",
+          "relevant": false,
+          "preview": "# 混合检索与 RRF 混合检索同时使用关键词检索与向量检索,再把两路结果融合。"
+        },
+        {
+          "rank": 4,
+          "title": "15-query-rewrite",
+          "relevant": false,
+          "preview": "多查询扩展能提高召回,代价是延迟成倍增加,并且可能引入语义漂移:改写后的查询偏离"
+        },
+        {
+          "rank": 5,
+          "title": "07-rerank",
+          "relevant": false,
+          "preview": "重排序带来的收益取决于粗排质量。如果粗排的前五十条里根本没有正确片段,重排也救不"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 2,
+      "gold_found": 2,
+      "refused": false,
+      "answer": "查询改写要解决的问题是用户提问往往不适合直接检索，需要补全成更适合检索的形式。\n重排序要解决的问题是粗排阶段为求速度只能粗略判断相关性，需要再精排一次以提高精度。",
+      "model": "deepseek-chat",
+      "prompt_version": "v1",
+      "citations": 2,
+      "verified": 2,
+      "evidence_grounded": 2,
+      "keyword_recall": 1.0,
+      "latency_ms": 1461
+    },
+    {
+      "id": "q35",
+      "type": "comparison",
+      "question": "词典分词和基于模型的分词各有什么取舍？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "13-chinese-segmentation",
+          "relevant": true,
+          "preview": "# 中文分词的难点 中文没有空格,切词本身就是一种歧义消解。南京市长江大桥这句话"
+        },
+        {
+          "rank": 2,
+          "title": "13-chinese-segmentation",
+          "relevant": true,
+          "preview": "基于模型的分词能缓解未登录词问题,但引入了不可复现的风险:模型版本一变,切分结果"
+        },
+        {
+          "rank": 3,
+          "title": "04-sqlite-fts5",
+          "relevant": false,
+          "preview": "trigram 分词器可以绕过这个问题,它把文本切成三个字符的滑窗。代价是 tr"
+        },
+        {
+          "rank": 4,
+          "title": "04-sqlite-fts5",
+          "relevant": false,
+          "preview": "# SQLite FTS5 与中文分词 SQLite 的 FTS5 提供倒排索引"
+        },
+        {
+          "rank": 5,
+          "title": "07-rerank",
+          "relevant": false,
+          "preview": "重排序带来的收益取决于粗排质量。如果粗排的前五十条里根本没有正确片段,重排也救不"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 2,
+      "gold_found": 2,
+      "refused": false,
+      "answer": "词典分词的好处是可解释、可干预，加一个词就能修好一类问题；坏处是维护成本，以及词典与语料不匹配时的隐性退化。\n基于模型的分词能缓解未登录词问题，但引入了不可复现的风险：模型版本一变，切分结果就变，历史实验无法复现。\n无论用哪种分词方案，分词结果都应当作为实验配置的一部分记录下来，因为同一份语料用不同分词器，检索指标会明显不同，而这个差异很容易被误读成算法改进。\n未登录词是中文分词的另一个问题：新词、产品名、缩写往往不在词典里，分词器会把它们切碎，导致检索时匹配不到，领域术语尤其明显。",
+      "model": "deepseek-chat",
+      "prompt_version": "v1",
+      "citations": 4,
+      "verified": 4,
+      "evidence_grounded": 4,
+      "keyword_recall": 1.0,
+      "latency_ms": 2095
+    },
+    {
+      "id": "q36",
+      "type": "comparison",
+      "question": "WAL 带来了什么好处，又有什么限制？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "11-sqlite-wal",
+          "relevant": true,
+          "preview": "# SQLite 事务与 WAL SQLite 默认使用回滚日志,写操作会阻塞读"
+        },
+        {
+          "rank": 2,
+          "title": "08-chunking",
+          "relevant": false,
+          "preview": "# 分块策略 分块决定了检索的最小单位。块太大,一个片段里混着好几个主题,检索命"
+        },
+        {
+          "rank": 3,
+          "title": "08-chunking",
+          "relevant": false,
+          "preview": "标题要不要单独成块,取决于检索方式。标题单独成块会被大量检索命中却提供不了信息;"
+        },
+        {
+          "rank": 4,
+          "title": "15-query-rewrite",
+          "relevant": false,
+          "preview": "多查询扩展能提高召回,代价是延迟成倍增加,并且可能引入语义漂移:改写后的查询偏离"
+        },
+        {
+          "rank": 5,
+          "title": "13-chinese-segmentation",
+          "relevant": false,
+          "preview": "# 中文分词的难点 中文没有空格,切词本身就是一种歧义消解。南京市长江大桥这句话"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 2,
+      "gold_found": 2,
+      "refused": false,
+      "answer": "开启 WAL 后读写可以并发：写操作追加到单独的日志文件，读操作继续访问主文件。\nWAL 的代价是需要额外的 wal 和 shm 文件，并且所有访问者必须在同一台机器上，不适合放在网络文件系统上。\nSQLite 同一时刻只允许一个写事务，连接池开得再大也不会提高写吞吐，反而会把偶发冲突变成随机报错，常见做法是把写连接池限制为一。",
+      "model": "deepseek-chat",
+      "prompt_version": "v1",
+      "citations": 3,
+      "verified": 3,
+      "evidence_grounded": 3,
+      "keyword_recall": 1.0,
+      "latency_ms": 1747
+    },
+    {
+      "id": "q37",
+      "type": "comparison",
+      "question": "HNSW 和 IVF 在内存与召回上有什么区别？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "12-vector-index",
+          "relevant": true,
+          "preview": "# 向量索引选型 常见的选择是 HNSW 与 IVF 两类。HNSW 用图结构做"
+        },
+        {
+          "rank": 2,
+          "title": "01-vector-search",
+          "relevant": false,
+          "preview": "HNSW 的代价主要在构建端。插入一个新向量需要维护它在多层中的邻居关系,构建时"
+        },
+        {
+          "rank": 3,
+          "title": "01-vector-search",
+          "relevant": false,
+          "preview": "度量 HNSW 效果时,通常用召回率对比暴力检索的结果。在千万级数据上,召回率百"
+        },
+        {
+          "rank": 4,
+          "title": "01-vector-search",
+          "relevant": false,
+          "preview": "# 向量检索与 HNSW 向量检索把文本映射成稠密向量,再在高维空间里寻找最近的"
+        },
+        {
+          "rank": 5,
+          "title": "15-query-rewrite",
+          "relevant": false,
+          "preview": "多查询扩展能提高召回,代价是延迟成倍增加,并且可能引入语义漂移:改写后的查询偏离"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 2,
+      "gold_found": 2,
+      "refused": false,
+      "answer": "HNSW 用图结构做近似搜索，召回高、延迟低，但内存占用大、构建慢。\nIVF 先把向量聚类，查询时只搜少数几个簇，内存更省，但召回对聚类质量敏感。\nHNSW 增大 M 会提高召回率，同时让内存占用和构建时间一起上升。",
+      "model": "deepseek-chat",
+      "prompt_version": "v1",
+      "citations": 3,
+      "verified": 3,
+      "evidence_grounded": 2,
+      "keyword_recall": 1.0,
+      "latency_ms": 1320
+    },
+    {
+      "id": "q38",
+      "type": "conflict",
+      "question": "用模型给答案打分到底靠不靠谱？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "14-llm-judge",
+          "relevant": true,
+          "preview": "# 用模型做评判 让大模型给答案打分,看起来省事,实际上问题不少。同一个答案,换"
+        },
+        {
+          "rank": 2,
+          "title": "15-query-rewrite",
+          "relevant": false,
+          "preview": "# 查询改写 用户的提问往往不适合直接拿去检索。这个怎么配缺少主语,而检索需要具"
+        },
+        {
+          "rank": 3,
+          "title": "14-llm-judge",
+          "relevant": false,
+          "preview": "比较稳妥的做法是把自动评判限制在可以客观核验的维度上,比如引文是否出现在原文里、"
+        },
+        {
+          "rank": 4,
+          "title": "10-hallucination",
+          "relevant": false,
+          "preview": "缓解手段有三类:约束输出格式,让引用可核验;在提示词里明确允许拒答;以及把无法核"
+        },
+        {
+          "rank": 5,
+          "title": "13-chinese-segmentation",
+          "relevant": false,
+          "preview": "基于模型的分词能缓解未登录词问题,但引入了不可复现的风险:模型版本一变,切分结果"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 2,
+      "gold_found": 1,
+      "refused": false,
+      "answer": "用模型给答案打分不太靠谱，同一答案换个提示词、顺序或采样，分数就可能变化。\n模型评判存在偏好偏差，倾向于给更长、更结构化、语气更肯定的答案更高分，而这些特征与正确性并不相关。\n模型评判的可复现性成问题：评判模型更新会使历史分数无法比较，评判提示词改动会使之前结论失效。\n较稳妥的做法是把自动评判限制在可客观核验的维度上，语义判断部分用小规模人工标注并报告标注者一致性。\n若确实要用模型评判，至少应固定评判模型与版本、固定提示词、公开评判样本，并报告与人工标注的一致率。",
+      "model": "deepseek-chat",
+      "prompt_version": "v1",
+      "citations": 5,
+      "verified": 5,
+      "evidence_grounded": 3,
+      "keyword_recall": 1.0,
+      "latency_ms": 2051
+    },
+    {
+      "id": "q39",
+      "type": "factual",
+      "question": "为什么分块要避免在句子中间切开？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "08-chunking",
+          "relevant": true,
+          "preview": "# 分块策略 分块决定了检索的最小单位。块太大,一个片段里混着好几个主题,检索命"
+        },
+        {
+          "rank": 2,
+          "title": "08-chunking",
+          "relevant": false,
+          "preview": "标题要不要单独成块,取决于检索方式。标题单独成块会被大量检索命中却提供不了信息;"
+        },
+        {
+          "rank": 3,
+          "title": "10-hallucination",
+          "relevant": false,
+          "preview": "# 幻觉 幻觉指模型生成了看似合理但缺乏依据的内容。在检索增强的场景里,最常见的"
+        },
+        {
+          "rank": 4,
+          "title": "02-bm25",
+          "relevant": false,
+          "preview": "文档长度归一化由参数 b 控制。b 取 0 时完全忽略长度,取 1 时完全按长度"
+        },
+        {
+          "rank": 5,
+          "title": "07-rerank",
+          "relevant": false,
+          "preview": "重排序带来的收益取决于粗排质量。如果粗排的前五十条里根本没有正确片段,重排也救不"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 1,
+      "gold_found": 1,
+      "refused": false,
+      "answer": "分块要避免在句子中间切开，因为引用被拦腰截断之后既难读也难以核验。",
+      "model": "deepseek-chat",
+      "prompt_version": "v1",
+      "citations": 1,
+      "verified": 1,
+      "evidence_grounded": 1,
+      "keyword_recall": 1.0,
+      "latency_ms": 856
+    },
+    {
+      "id": "q40",
+      "type": "factual",
+      "question": "SQLite 的外键约束默认是开启的吗？",
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "11-sqlite-wal",
+          "relevant": true,
+          "preview": "事务应当尽量短。把网络调用或模型推理放进事务里,会让整个数据库在这段时间内无法写"
+        },
+        {
+          "rank": 2,
+          "title": "11-sqlite-wal",
+          "relevant": false,
+          "preview": "# SQLite 事务与 WAL SQLite 默认使用回滚日志,写操作会阻塞读"
+        },
+        {
+          "rank": 3,
+          "title": "04-sqlite-fts5",
+          "relevant": false,
+          "preview": "# SQLite FTS5 与中文分词 SQLite 的 FTS5 提供倒排索引"
+        },
+        {
+          "rank": 4,
+          "title": "10-hallucination",
+          "relevant": false,
+          "preview": "缓解手段有三类:约束输出格式,让引用可核验;在提示词里明确允许拒答;以及把无法核"
+        },
+        {
+          "rank": 5,
+          "title": "10-hallucination",
+          "relevant": false,
+          "preview": "# 幻觉 幻觉指模型生成了看似合理但缺乏依据的内容。在检索增强的场景里,最常见的"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "gold_count": 1,
+      "gold_found": 1,
+      "refused": false,
+      "answer": "SQLite 的外键约束默认是关闭的，需要每个连接显式开启。\n忘记开启外键约束不会报错，只会让级联删除悄悄失效。",
+      "model": "deepseek-chat",
+      "prompt_version": "v1",
+      "citations": 2,
+      "verified": 2,
+      "evidence_grounded": 2,
+      "keyword_recall": 1.0,
+      "latency_ms": 1183
+    }
+  ],
+  "aggregate": {
+    "overall": {
+      "questions": 40,
+      "answerable": 35,
+      "recall@1": 0.9428571428571428,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.9714285714285714,
+      "citations": 92,
+      "citation_validity": 1.0,
+      "evidence_precision": 0.7608695652173914,
+      "keyword_recall": 0.9571428571428572,
+      "refusal_accuracy": 1.0
+    },
+    "by_type": {
+      "comparison": {
+        "questions": 10,
+        "answerable": 10,
+        "recall@1": 0.9,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.95,
+        "citations": 33,
+        "citation_validity": 1.0,
+        "evidence_precision": 0.8181818181818182,
+        "keyword_recall": 0.95
+      },
+      "conflict": {
+        "questions": 4,
+        "answerable": 4,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "citations": 14,
+        "citation_validity": 1.0,
+        "evidence_precision": 0.7857142857142857,
+        "keyword_recall": 1.0
+      },
+      "factual": {
+        "questions": 21,
+        "answerable": 21,
+        "recall@1": 0.9523809523809523,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.9761904761904762,
+        "citations": 45,
+        "citation_validity": 1.0,
+        "evidence_precision": 0.7111111111111111,
+        "keyword_recall": 0.9523809523809523
+      },
+      "unanswerable": {
+        "questions": 5,
+        "answerable": 0,
+        "citations": 0,
+        "citation_validity": 0.0,
+        "evidence_precision": 0.0,
+        "keyword_recall": null,
+        "refusal_accuracy": 1.0
+      }
+    }
+  }
+}
