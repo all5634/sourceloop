@@ -4,6 +4,7 @@ import java.util.List;
 
 import dev.sourceloop.api.dto.SearchHitResponse;
 import dev.sourceloop.api.dto.SearchResponse;
+import dev.sourceloop.rag.QueryRewriter;
 import dev.sourceloop.retrieval.RetrievalHit;
 import dev.sourceloop.retrieval.Retriever;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -16,24 +17,31 @@ import org.springframework.web.bind.annotation.RestController;
 public class SearchController {
 
     private final Retriever retriever;
+    private final QueryRewriter queryRewriter;
 
-    public SearchController(Retriever retriever) {
+    public SearchController(Retriever retriever, QueryRewriter queryRewriter) {
         this.retriever = retriever;
+        this.queryRewriter = queryRewriter;
     }
 
     /**
-     * 只做检索，不调用模型。这条接口是评估实验的入口：
-     * 换检索方法时改的是 retriever 实现，接口形状不变。
+     * 只做检索。rewrite=true 时先用模型把问题改写成文档术语再检索，
+     * 这是「提问方式」实验的对照组接口。
      */
     @GetMapping
     public SearchResponse search(
             @RequestParam("q") String query,
-            @RequestParam(defaultValue = "10") int k) {
+            @RequestParam(defaultValue = "10") int k,
+            @RequestParam(defaultValue = "false") boolean rewrite) {
 
-        List<RetrievalHit> hits = retriever.search(query, k);
+        String effective = rewrite ? queryRewriter.rewrite(query) : query;
+        String rewritten = rewrite ? effective : null;
+
+        List<RetrievalHit> hits = retriever.search(effective, k);
         return new SearchResponse(
                 retriever.name(),
                 query,
+                rewritten,
                 hits.stream().map(SearchController::toResponse).toList());
     }
 

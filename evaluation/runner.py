@@ -130,9 +130,10 @@ def validate_gold(question: dict, corpus: dict[str, str]) -> list[str]:
     return problems
 
 
-def evaluate_question(api: str, question: dict, k: int, with_chat: bool) -> dict:
+def evaluate_question(api: str, question: dict, k: int, with_chat: bool, rewrite: bool = False) -> dict:
     encoded = urllib.parse.quote(question["question"])
-    _, search = http_json("GET", f"{api}/api/search?q={encoded}&k={k}")
+    suffix = "&rewrite=true" if rewrite else ""
+    _, search = http_json("GET", f"{api}/api/search?q={encoded}&k={k}{suffix}")
     hits = search.get("hits", [])
 
     evidence = question.get("evidence", [])
@@ -146,6 +147,7 @@ def evaluate_question(api: str, question: dict, k: int, with_chat: bool) -> dict
         "id": question["id"],
         "type": question["type"],
         "question": question["question"],
+        "rewritten": search.get("rewrittenQuery"),
         "retrieved": [
             {"rank": hit["rank"], "title": hit["title"], "relevant": relevant,
              "preview": normalize(hit.get("content"))[:40]}
@@ -301,6 +303,7 @@ def main() -> int:
     parser.add_argument("--k", type=int, default=5)
     parser.add_argument("--no-seed", action="store_true", help="不写入语料，直接用库里已有的")
     parser.add_argument("--reset", action="store_true", help="先清空资料库再写入（改切分参数后必用）")
+    parser.add_argument("--rewrite", action="store_true", help="检索前先用模型改写查询")
     parser.add_argument("--no-chat", action="store_true", help="只测检索，不调用问答")
     parser.add_argument("--allow-extra-docs", action="store_true", help="允许库里存在语料之外的资料（指标会被污染）")
     args = parser.parse_args()
@@ -336,7 +339,7 @@ def main() -> int:
     print(f"开始评估：{len(questions)} 题，k={args.k}")
     records = []
     for question in questions:
-        record = evaluate_question(args.api, question, args.k, not args.no_chat)
+        record = evaluate_question(args.api, question, args.k, not args.no_chat, args.rewrite)
         records.append(record)
         print(f"  {record['id']} recall@5={record['recall@5']:.0f} rr={record['rr']:.2f}")
 
@@ -363,6 +366,7 @@ def main() -> int:
         "dataset": Path(args.dataset).name,
         "k": args.k,
         "retriever": "fts",
+        "rewrite": args.rewrite,
         "model": model,
         "prompt_version": prompt_version,
         "chunk_target": chunk_target,
